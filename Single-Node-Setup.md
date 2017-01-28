@@ -31,3 +31,7 @@ Now its time to download spark. You can do this with the following command:
         wget http://d3kbcqa49mib13.cloudfront.net/spark-2.1.0-bin-hadoop2.7.tgz
 
     Or you use this [link](http://spark.apache.org/downloads.html). Please choose the version `2.1.0` and `Pre-built for Hadoop 2.7 and later`.
+
+    Extract it and copy it to `/opt/`:
+
+        sudo tar -xf spark-2.1.0-bin-hadoop2.7.tgz > /opt/
