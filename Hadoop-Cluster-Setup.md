@@ -82,3 +82,9 @@ Then `nano mapred-site.xml`:
 </configuration>
 ````
 
+Create the file with `nano masters` and edit it:
+
+````
+## Name of the master node
+master
+````
