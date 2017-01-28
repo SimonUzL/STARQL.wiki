@@ -40,11 +40,11 @@ Then modify this `hdfs-site.xml`:
    </property>
    <property>
       <name>dfs.namenode.name.dir</name>
-      <value>file:/hadoop/hadoop_tmp/hdfs/namenode</value>
+      <value>file:/opt/hadoop_tmp/hdfs/namenode</value>
    </property>
    <property>
       <name>dfs.datanode.data.dir</name>
-      <value>file:/hadoop/hadoop_tmp/hdfs/datanode</value>
+      <value>file:/opt/hadoop_tmp/hdfs/datanode</value>
    </property>
 </configuration>
 ````
