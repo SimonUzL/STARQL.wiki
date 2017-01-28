@@ -20,7 +20,7 @@ Assume you have a cluster like you can see in the picture. You have one master n
 
         cd /opt/hadoop/etc/hadoop/
 
-    There are a lot of configuration files. We need to edit them to get a running instance of the hadoop file system. You can use nano to modify them (Use `[Strg] + [o] + [Enter]` to save the file and `[Strg] + [x]` to exit.). Open the file `core-site.xml` and paste this:
+    There are a lot of configuration files. We need to edit them to get a running instance of the hadoop file system. You can use nano to modify them (Use `[Strg] + [o] + [Enter]` to save the file and `[Strg] + [x]` to exit.). Open the file `nano core-site.xml` and paste this:
 
     ````xml
 <configuration>
@@ -30,7 +30,7 @@ Assume you have a cluster like you can see in the picture. You have one master n
    </property>
 </configuration>
 ````
-Then modify this `hdfs-site.xml`. You can set dfs.replication to more than 1 for a better reliability. 3 should be enough.
+Then modify this `nano hdfs-site.xml`. You can set dfs.replication to more than 1 for a better reliability. 3 should be enough.
 
     ````xml
 <configuration>
@@ -48,7 +48,7 @@ Then modify this `hdfs-site.xml`. You can set dfs.replication to more than 1 for
    </property>
 </configuration>
 ````
-If you want to use yarn too, then you have to edit the file `yarn-site.xml`:
+If you want to use yarn too, then you have to edit the file `nano yarn-site.xml`:
 
     ````xml
 <configuration>
@@ -66,7 +66,7 @@ If you want to use yarn too, then you have to edit the file `yarn-site.xml`:
    </property>
 </configuration>
 ````
-Then `mapred-site.xml`:
+Then `nano mapred-site.xml`:
 
     ````xml
 <configuration>
