@@ -4,8 +4,8 @@ Assume you have a cluster like you can see in the picture. You have one master n
   <img src="https://github.com/SimonUzL/STARQL/blob/master/Images/cluster.png" alt="Cluster example visualization"/>
 </p>
 
-1. **Install and set up Apache Hadoop**  
-    We need the Hadoop File System (hdfs) to have a shared file system. At first download Apache Hadoop at the master node:
+ 
+We need the Hadoop File System (hdfs) to have a shared file system. At first download Apache Hadoop at the master node:
 
         wget http://ftp.halifax.rwth-aachen.de/apache/hadoop/common/hadoop-2.7.3/hadoop-2.7.3.tar.gz
 
