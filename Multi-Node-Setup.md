@@ -48,4 +48,22 @@ Then modify this `hdfs-site.xml`. You can set dfs.replication to more than 1 for
    </property>
 </configuration>
 ````
+If you want to use yarn too, then you have to edit the file `yarn-site.xml`:
+
+    ````xml
+<configuration>
+   <property>
+      <name>yarn.resourcemanager.resource-tracker.address</name>
+      <value>spark00:8025</value>
+   </property>
+   <property>
+      <name>yarn.resourcemanager.scheduler.address</name>
+      <value>spark00:8035</value>
+   </property>
+   <property>
+      <name>yarn.resourcemanager.address</name>
+      <value>spark00:8050</value>
+   </property>
+</configuration>
+````
 
