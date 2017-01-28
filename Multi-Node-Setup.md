@@ -1,0 +1,1 @@
+This is the installation instruction to run STARQL on a Spark Cluster. 
