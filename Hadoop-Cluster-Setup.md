@@ -5,24 +5,24 @@ Assume you have a cluster like you can see in the picture. You have one master n
 </p>
 
  
-We need the Hadoop File System (hdfs) to have a shared file system. At first download Apache Hadoop at the master node:
+At first download Apache Hadoop at the master node:
 
-        wget http://ftp.halifax.rwth-aachen.de/apache/hadoop/common/hadoop-2.7.3/hadoop-2.7.3.tar.gz
+    wget http://ftp.halifax.rwth-aachen.de/apache/hadoop/common/hadoop-2.7.3/hadoop-2.7.3.tar.gz
 
-    Alternatively you can use this [link](http://hadoop.apache.org/releases.html) in your browser. Please select the `2.7.3` binary.
+Alternatively you can use this [link](http://hadoop.apache.org/releases.html) in your browser. Please select the `2.7.3` binary.
 
-    After that extract it and move it to `opt`:
+After that extract it and move it to `opt`:
 
-        tar -xzf hadoop-2.7.3.tar.gz
-        sudo mv hadoop-2.7.3 /opt/
+    tar -xzf hadoop-2.7.3.tar.gz
+    sudo mv hadoop-2.7.3 /opt/
 
-    Switch to the directory `/opt/hadoop/etc/hadoop/`:
+Switch to the directory `/opt/hadoop/etc/hadoop/`:
 
-        cd /opt/hadoop/etc/hadoop/
+    cd /opt/hadoop/etc/hadoop/
 
-    There are a lot of configuration files. We need to edit them to get a running instance of the hadoop file system. You can use nano to modify them (Use `[Strg] + [o] + [Enter]` to save the file and `[Strg] + [x]` to exit.). Open the file `nano core-site.xml` and paste this:
+There are a lot of configuration files. We need to edit them to get a running instance of the hadoop file system. You can use nano to modify them (Use `[Strg] + [o] + [Enter]` to save the file and `[Strg] + [x]` to exit.). Open the file `nano core-site.xml` and paste this:
 
-    ````xml
+````xml
 <configuration>
    <property>
       <name>fs.default.name</name>
@@ -32,7 +32,7 @@ We need the Hadoop File System (hdfs) to have a shared file system. At first dow
 ````
 Then modify this `nano hdfs-site.xml`. You can set dfs.replication to more than 1 for a better reliability. 3 should be enough.
 
-    ````xml
+````xml
 <configuration>
    <property>
       <name>dfs.replication</name>
@@ -50,7 +50,7 @@ Then modify this `nano hdfs-site.xml`. You can set dfs.replication to more than 
 ````
 If you want to use yarn too, then you have to edit the file `nano yarn-site.xml`:
 
-    ````xml
+````xml
 <configuration>
    <property>
       <name>yarn.resourcemanager.resource-tracker.address</name>
@@ -68,7 +68,7 @@ If you want to use yarn too, then you have to edit the file `nano yarn-site.xml`
 ````
 Then `nano mapred-site.xml`:
 
-    ````xml
+````xml
 <configuration>
    <property>
       <name>mapreduce.job.tracker</name>
