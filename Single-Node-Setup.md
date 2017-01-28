@@ -24,3 +24,10 @@ In the single node setup your machine needs ssh access to itself. You can genera
         ssh-copy-id -i ~/.ssh/home.pub localhost
 
     You can check this step with `ssh localhost`. You should be connected with your own machine without entering a password.
+
+3. **Install Apache Spark**  
+Now its time to download spark. You can do this with the following command:
+
+        wget http://d3kbcqa49mib13.cloudfront.net/spark-2.1.0-bin-hadoop2.7.tgz
+
+    Or you use this [link](http://spark.apache.org/downloads.html). Please choose the version `2.1.0` and `Pre-built for Hadoop 2.7 and later`.
