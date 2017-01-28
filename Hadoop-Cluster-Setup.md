@@ -1,5 +1,3 @@
-# Hadoop Cluster Setup
-
 Assume you have a cluster like you can see in the picture. You have one master node which is connected to some slave nodes (Spark00, Spark01, ...). We have to do some steps at the master node and then at the slave nodes.
 
 <p align="center">
