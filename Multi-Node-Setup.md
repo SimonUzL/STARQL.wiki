@@ -20,4 +20,6 @@ Assume you have a cluster like you can see in the picture. You have one master n
 
         cd /opt/hadoop/etc/hadoop/
 
-    There are a lot of configuration files. We need to edit them to get a running instance of the hadoop file system. 
+    There are a lot of configuration files. We need to edit them to get a running instance of the hadoop file system. You can use nano to modify them (). 
+
+        
