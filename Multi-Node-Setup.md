@@ -30,5 +30,22 @@ Assume you have a cluster like you can see in the picture. You have one master n
    </property>
 </configuration>
 ````
+Then modify this `hdfs-site.xml`:
 
-        
+````xml
+<configuration>
+   <property>
+      <name>dfs.replication</name>
+      <value>1</value>
+   </property>
+   <property>
+      <name>dfs.namenode.name.dir</name>
+      <value>file:/hadoop/hadoop_tmp/hdfs/namenode</value>
+   </property>
+   <property>
+      <name>dfs.datanode.data.dir</name>
+      <value>file:/hadoop/hadoop_tmp/hdfs/datanode</value>
+   </property>
+</configuration>
+````
+
