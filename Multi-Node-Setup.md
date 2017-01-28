@@ -20,6 +20,15 @@ Assume you have a cluster like you can see in the picture. You have one master n
 
         cd /opt/hadoop/etc/hadoop/
 
-    There are a lot of configuration files. We need to edit them to get a running instance of the hadoop file system. You can use nano to modify them (). 
+    There are a lot of configuration files. We need to edit them to get a running instance of the hadoop file system. You can use nano to modify them (Use `[Strg] + [o] + [Enter]` to save the file and `[Strg] + [x]` to exit.). Open the file `core-site.xml` and paste this:
+
+       ````xml
+<configuration>
+   <property>
+      <name>fs.default.name</name>
+      <value>hdfs://HadoopMaster:9000</value>
+   </property>
+</configuration>
+````
 
         
