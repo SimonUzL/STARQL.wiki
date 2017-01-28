@@ -41,6 +41,8 @@ Now its time to download spark. You can do this with the following command:
         tar -xzf spark-2.1.0-bin-hadoop2.7.tgz
         sudo mv spark-2.1.0-bin-hadoop2.7 /opt/
 
-    Now its time to do some configurations on spark. At first rename the files we need:
+    Now its time to do some configurations on spark. At first rename a file we need:
 
         mv /opt/spark-2.1.0-bin-hadoop2.7/conf/log4j.properties.template /opt/spark-2.1.0-bin-hadoop2.7/conf/log4j.properties
+
+    Set the line `log4j.rootCategory=INFO, console` to `log4j.rootCategory=ERROR, console` for a better usability.
