@@ -4,7 +4,7 @@ Assume you have a cluster like you can see in the picture. You have one master n
   <img src="https://github.com/SimonUzL/STARQL/blob/master/Images/cluster.png" alt="Cluster example visualization"/>
 </p>
 
-1. **Install and set up Apache Hadoop**
+1. **Install and set up Apache Hadoop**  
     We need the Hadoop File System (hdfs) to have a shared file system. At first download Apache Hadoop at the master node:
 
         wget http://ftp.halifax.rwth-aachen.de/apache/hadoop/common/hadoop-2.7.3/hadoop-2.7.3.tar.gz
@@ -15,3 +15,9 @@ Assume you have a cluster like you can see in the picture. You have one master n
 
         tar -xzf hadoop-2.7.3.tar.gz
         sudo mv hadoop-2.7.3 /opt/
+
+    Switch to the directory `/opt/hadoop/etc/hadoop/`:
+
+        cd /opt/hadoop/etc/hadoop/
+
+    There are a lot of configuration files. We need to edit them to get a running instance of the hadoop file system. 
