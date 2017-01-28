@@ -58,11 +58,11 @@ If you want to use yarn too, then you have to edit the file `yarn-site.xml`:
    </property>
    <property>
       <name>yarn.resourcemanager.scheduler.address</name>
-      <value>spark00:8035</value>
+      <value>master:8035</value>
    </property>
    <property>
       <name>yarn.resourcemanager.address</name>
-      <value>spark00:8050</value>
+      <value>master:8050</value>
    </property>
 </configuration>
 ````
