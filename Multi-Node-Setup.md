@@ -1,8 +1,8 @@
+Assume you have a cluster like you can see in the picture. You have one master node which is connected to some slave nodes (Spark00, Spark01, ...). At the master node you should have used the guide for the single node setup.
+
 <p align="center">
   <img src="https://github.com/SimonUzL/STARQL/blob/master/Images/cluster.png" alt="Cluster example visualization"/>
 </p>
-
-Please use at first the guide for a single node setup. 
 
 1. **Install and set up Apache Hadoop**
     Now we need the Hadoop File System (hdfs). At first download it:
