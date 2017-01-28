@@ -34,4 +34,5 @@ Now its time to download spark. You can do this with the following command:
 
     Extract it and copy it to `/opt/`:
 
-        sudo tar -xf spark-2.1.0-bin-hadoop2.7.tgz > /opt/
+        sudo tar -xzf spark-2.1.0-bin-hadoop2.7.tgz
+        mv spark-2.1.0-bin-hadoop2.7 /opt/
