@@ -25,7 +25,7 @@ In the single node setup your machine needs ssh access to itself. At first insta
  
     You can leave the field for the passphrase empty. Now you need to copy the public key to the list of authorized keys:
 
-        ssh-copy-id -i ~/.ssh/home.pub localhost
+        ssh-copy-id -i ~/.ssh/id_rsa.pub localhost
 
     You can check this step with `ssh localhost`. You should be connected with your own machine without entering a password.
 
