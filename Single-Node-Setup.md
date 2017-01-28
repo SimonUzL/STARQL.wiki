@@ -15,7 +15,11 @@ At first it is important that you have java 8 installed on your machine. You can
         sudo apt-get install oracle-java8-installer
 
 2. **Configuring SSH**  
-In the single node setup your machine needs ssh access to itself. You can generate a ssh key pair with the following command:  
+In the single node setup your machine needs ssh access to itself. At first install openssh-server:
+
+        sudo apt-get install -y openssh-server
+
+    You can generate a ssh key pair with the following command:  
 
         ssh-keygen -t rsa -b 4096
  
