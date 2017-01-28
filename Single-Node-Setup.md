@@ -29,7 +29,9 @@ In the single node setup your machine needs ssh access to itself. At first insta
 
     You can check this step with `ssh localhost`. You should be connected with your own machine without entering a password.
 
-3. **Install Apache Spark**  
+3. **PostgreSQL installation**
+
+4. **Install Apache Spark**  
 Now its time to download spark. You can do this with the following command:
 
         wget http://d3kbcqa49mib13.cloudfront.net/spark-2.1.0-bin-hadoop2.7.tgz
