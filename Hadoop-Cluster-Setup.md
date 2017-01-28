@@ -1,10 +1,13 @@
-Assume you have a cluster like you can see in the picture. You have one master node which is connected to some slave nodes (Spark00, Spark01, ...). 
+# Hadoop Cluster Setup
+
+Assume you have a cluster like you can see in the picture. You have one master node which is connected to some slave nodes (Spark00, Spark01, ...). We have to do some steps at the master node and then at the slave nodes.
 
 <p align="center">
   <img src="https://github.com/SimonUzL/STARQL/blob/master/Images/cluster.png" alt="Cluster example visualization"/>
 </p>
 
- 
+## Master Node
+
 At first download Apache Hadoop at the master node:
 
     wget http://ftp.halifax.rwth-aachen.de/apache/hadoop/common/hadoop-2.7.3/hadoop-2.7.3.tar.gz
