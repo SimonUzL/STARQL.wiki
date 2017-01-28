@@ -92,7 +92,7 @@ master
 Create a file with `nano slaves` and edit it:
 
 ````
-## Names of the slave nodes
+## List with names of the slave nodes
 spark00
 spark01
 spark02
