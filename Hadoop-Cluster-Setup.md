@@ -97,3 +97,9 @@ spark00
 spark01
 spark02
 ````
+
+Use `scp` to copy the `/opt/hadoop` directory to the slave nodes. Repeat this command for all the slaves:
+
+````
+scp -r /opt/hadoop spark00:/opt/
+````
