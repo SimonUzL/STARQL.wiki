@@ -30,7 +30,7 @@ Assume you have a cluster like you can see in the picture. You have one master n
    </property>
 </configuration>
 ````
-Then modify this `hdfs-site.xml`:  
+Then modify this `hdfs-site.xml`. You can set replication to more than 1 for a better reliability. 3 should be enough.
 
     ````xml
 <configuration>
