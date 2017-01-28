@@ -45,4 +45,10 @@ Now its time to download spark. You can do this with the following command:
 
         mv /opt/spark-2.1.0-bin-hadoop2.7/conf/log4j.properties.template /opt/spark-2.1.0-bin-hadoop2.7/conf/log4j.properties
 
+    You can do this with `nano`:
+
+        sudo nano /opt/spark-2.1.0-bin-hadoop2.7/conf/log4j.properties
+
+    Just use `[Strg] + [o] + [Enter]` to save the file and `[Strg] + [x]` to exit. 
+
     Set the line `log4j.rootCategory=INFO, console` to `log4j.rootCategory=ERROR, console` for a better usability.
