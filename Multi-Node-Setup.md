@@ -66,4 +66,18 @@ If you want to use yarn too, then you have to edit the file `yarn-site.xml`:
    </property>
 </configuration>
 ````
+Then `mapred-site.xml`:
+
+    ````xml
+<configuration>
+   <property>
+      <name>mapreduce.job.tracker</name>
+      <value>master:5431</value>
+   </property>
+   <property>
+      <name>mapred.framework.name</name>
+      <value>yarn</value>
+   </property>
+</configuration>
+````
 
