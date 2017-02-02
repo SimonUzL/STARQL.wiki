@@ -21,7 +21,12 @@ Switch to the directory `/opt/hadoop/etc/hadoop/`:
 
     cd /opt/hadoop-2.7.3/etc/hadoop/
 
-There are a lot of configuration files. We need to edit them to get a running instance of the hadoop file system. You can use nano to modify them (Use `[Strg] + [o] + [Enter]` to save the file and `[Strg] + [x]` to exit.). Open the file `nano core-site.xml` and paste this:
+There are a lot of configuration files. We need to edit them to get a running instance of the hadoop file system. You can use nano to modify them (Use `[Strg] + [o] + [Enter]` to save the file and `[Strg] + [x]` to exit.). Open the file with `nano hadoop-env.sh` and modify the following line:
+
+````
+JAVA_HOME=/usr/lib/jvm/java-8-oracle
+````
+The path should point to your java installation.
 
 ````xml
 <configuration>
