@@ -19,7 +19,7 @@ After that extract it and move it to `opt`:
 
 Switch to the directory `/opt/hadoop/etc/hadoop/`:
 
-    cd /opt/hadoop/etc/hadoop/
+    cd /opt/hadoop-2.7.3/etc/hadoop/
 
 There are a lot of configuration files. We need to edit them to get a running instance of the hadoop file system. You can use nano to modify them (Use `[Strg] + [o] + [Enter]` to save the file and `[Strg] + [x]` to exit.). Open the file `nano core-site.xml` and paste this:
 
