@@ -103,3 +103,12 @@ Use `scp` to copy the `/opt/hadoop` directory to the slave nodes. Repeat this co
 ````
 scp -r /opt/hadoop-2.7.3 spark00:/opt/
 ````
+
+Hadoop is now correctly configured for our needs. We need to disable IPv6, because hadoop does not support it. To do it you need to add the following lines to `/etc/sysctl.conf`.
+
+````
+# disable ipv6
+net.ipv6.conf.all.disable_ipv6 = 1
+net.ipv6.conf.default.disable_ipv6 = 1
+net.ipv6.conf.lo.disable_ipv6 = 1
+````
