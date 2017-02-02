@@ -26,7 +26,7 @@ There are a lot of configuration files. We need to edit them to get a running in
 ````
 JAVA_HOME=/usr/lib/jvm/java-8-oracle
 ````
-The path should point to your java installation.
+The path should point to your java installation. After it modify the file `core-site.xml`:
 
 ````xml
 <configuration>
@@ -36,7 +36,7 @@ The path should point to your java installation.
    </property>
 </configuration>
 ````
-Then modify this `nano hdfs-site.xml`. You can set dfs.replication to more than 1 for a better reliability. 3 should be enough.
+Then modify the file `hdfs-site.xml`. You can set dfs.replication to more than 1 for a better reliability. 3 should be enough.
 
 ````xml
 <configuration>
