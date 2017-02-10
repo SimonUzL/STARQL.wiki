@@ -3,29 +3,43 @@
 </p>
 
 # Preinstallation
-These installation instructions assume that you have a running instance of Ubuntu at every node. Please do this at every Node you want to use to query STARQL queries. 
+In the above picture you can see a example of a computer cluster which consists of several nodes. One master node and several slaves (spark00, spark01, ...). You can use these installation steps to set up only one node (master) or optional for a whole cluster. At first you need a running instance of Ubuntu at every node you want to use.
 
 1. **Oracle Java 8**  
-At first it is important that you have Java 8 installed at every node. You can verify a Java installation with `java -version`. You should get something like this:
+To run the application you need to install Java 8 at every node. You can verify a Java installation with `java -version`. You should get something like this:
 
         java version "1.8.0_121"
         Java(TM) SE Runtime Environment (build 1.8.0_121-b13)
         Java HotSpot(TM) 64-Bit Server VM (build 25.121-b13, mixed mode)
 
-    You can skip this step, when you already have Oracle Java 8 installed.
+    If not, then you do not have Java 8 installed. You can do it with the following commands:
 
         sudo add-apt-repository ppa:webupd8team/java
         sudo apt-get update
         sudo apt-get install oracle-java8-installer
 
 2. **Configuring SSH**  
-At first install openssh-server at every node:
+You need a openssh-server running at every node. Even if you only use one node. You can do it with the command:
 
         sudo apt-get install -y openssh-server
 
-    You can generate a ssh key pair with the following command:  
+    Then you can generate a ssh key pair with the following command:
 
         ssh-keygen -t rsa -b 4096
+
+    At the master node you need to add the generated key to the list of authorized keys with the following command:
+
+        ssh-copy-id -i ~/.ssh/id_rsa.pub localhost
+
+    You can test it with the command:
+
+        ssh localhost
+
+    If you want to use more than one node, you need to copy the key to the list of authorized keys at every slave node. You can to it like this:
+
+        ssh-copy-id -i ~/.ssh/id_rsa.pub spark00
+        ssh-copy-id -i ~/.ssh/id_rsa.pub spark01
+        ...
 
 3. **PostgreSQL installation**
 To transform STARQL-Queries to SQL-Queries you need a running instance of 
