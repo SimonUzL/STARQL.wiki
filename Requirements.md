@@ -1,8 +1,8 @@
 # Preinstallations
-These installation instructions assume that you have a running instance of Ubuntu. Please to this at every Node you want to use.
+These installation instructions assume that you have a running instance of Ubuntu. Please do this at every Node you want to use to query STARQL queries.
 
 1. **Oracle Java 8**  
-At first it is important that you have java 8 installed at every node. You can verify a java installation with `java -version`. You should get something like:
+At first it is important that you have Java 8 installed at every node. You can verify a Java installation with `java -version`. You should get something like this:
 
         java version "1.8.0_121"
         Java(TM) SE Runtime Environment (build 1.8.0_121-b13)
@@ -15,18 +15,13 @@ At first it is important that you have java 8 installed at every node. You can v
         sudo apt-get install oracle-java8-installer
 
 2. **Configuring SSH**  
-In the single node setup your machine needs ssh access to itself. At first install openssh-server:
+At first install openssh-server at every node:
 
         sudo apt-get install -y openssh-server
 
     You can generate a ssh key pair with the following command:  
 
         ssh-keygen -t rsa -b 4096
- 
-    You can leave the field for the passphrase empty. Now you need to copy the public key to the list of authorized keys:
-
-        ssh-copy-id -i ~/.ssh/id_rsa.pub localhost
-
-    You can check this step with `ssh localhost`. You should be connected with your own machine without entering a password.
 
 3. **PostgreSQL installation**
+To transform STARQL-Queries to SQL-Queries you need a running instance of 
