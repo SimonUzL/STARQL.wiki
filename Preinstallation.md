@@ -25,9 +25,9 @@ To run the application you need to install Java 8 at every node. You can verify 
 
     Please add your slave nodes to the list if you want to use more then one node. It should look like this:
 
-        127.0.0.1      localhost
-        192.168.0.1    spark00
-        192.168.0.2    spark01
+        127.0.0.1        localhost
+        192.168.1.100    spark00
+        192.168.1.100    spark01
         ...
 
 3. **Configuring SSH**  
