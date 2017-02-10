@@ -5,6 +5,15 @@
 # Preinstallation
 In the above picture you can see a example of a computer cluster which consists of several nodes. One master node and several slaves (spark00, spark01, ...). You can use these installation steps to set up only one node (master) or optional for a whole cluster. At first you need a running instance of Ubuntu at every node you want to use.
 
+1. **Update**
+Update your node with:
+
+    sudo apt-get update && sudo apt-get -y dist-upgrade
+
+Then reboot your nodes:
+
+    sudo reboot
+
 1. **Oracle Java 8**  
 To run the application you need to install Java 8 at every node. You can verify a Java installation with `java -version`. You should get something like this:
 
@@ -18,7 +27,7 @@ To run the application you need to install Java 8 at every node. You can verify 
         sudo apt-get update
         sudo apt-get install oracle-java8-installer
 
-2. **Hosts File**  
+1. **Hosts File**  
     In the `hosts` file under `/etc/hosts` you should have at least the line:
 
         127.0.0.1    localhost
@@ -30,7 +39,7 @@ To run the application you need to install Java 8 at every node. You can verify 
         192.168.1.100    spark01
         ...
 
-3. **Configuring SSH**  
+1. **Configuring SSH**  
 You need a openssh-server running at every node. Even if you only use one node. You can do it with the command:
 
         sudo apt-get install -y openssh-server
@@ -53,7 +62,7 @@ You need a openssh-server running at every node. Even if you only use one node. 
         ssh-copy-id -i ~/.ssh/id_rsa.pub spark01
         ...
 
-4. **PostgreSQL installation**  
-    To transform STARQL-Queries to SQL-Queries you need a running instance of PostgeSQL at the master node. The Spark Back-End also uses a PostgreSQL database as a data input. If you dont have installed Postgres yet, then you can do it with the following command:
+1. **PostgreSQL installation**  
+To transform STARQL-Queries to SQL-Queries you need a running instance of PostgeSQL at the master node. The Spark Back-End also uses a PostgreSQL database as a data input. If you dont have installed Postgres yet, then you can do it with the following command:
 
         sudo apt-get install postgresql postgresql-client
