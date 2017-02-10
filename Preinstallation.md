@@ -53,5 +53,7 @@ You need a openssh-server running at every node. Even if you only use one node. 
         ssh-copy-id -i ~/.ssh/id_rsa.pub spark01
         ...
 
-4. **PostgreSQL installation**
-To transform STARQL-Queries to SQL-Queries you need a running instance of PostgeSQL at the master node. The Spark Back-End also uses a PostgreSQL database as a data input. 
+4. **PostgreSQL installation**  
+    To transform STARQL-Queries to SQL-Queries you need a running instance of PostgeSQL at the master node. The Spark Back-End also uses a PostgreSQL database as a data input. If you dont have installed Postgres yet, then you can do it with the following command:
+
+        sudo apt-get install postgresql postgresql-client
