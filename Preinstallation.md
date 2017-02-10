@@ -2,7 +2,7 @@
   <img src="https://github.com/SimonUzL/STARQL/blob/master/Images/cluster.png" alt="Cluster example visualization"/>
 </p>
 
-# Preinstallations
+# Preinstallation
 These installation instructions assume that you have a running instance of Ubuntu at every node. Please do this at every Node you want to use to query STARQL queries. 
 
 1. **Oracle Java 8**  
