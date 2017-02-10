@@ -18,7 +18,19 @@ To run the application you need to install Java 8 at every node. You can verify 
         sudo apt-get update
         sudo apt-get install oracle-java8-installer
 
-2. **Configuring SSH**  
+2. **Hosts File**
+    In the `hosts` file under `/etc/hosts` you should have at least the line:
+
+        127.0.0.1    localhost
+
+    Please add your slave nodes to the list if you want to use more then one node. It should look like this:
+
+        127.0.0.1      localhost
+        192.168.0.1    spark00
+        192.168.0.2    spark01
+        ...
+
+3. **Configuring SSH**  
 You need a openssh-server running at every node. Even if you only use one node. You can do it with the command:
 
         sudo apt-get install -y openssh-server
@@ -41,5 +53,5 @@ You need a openssh-server running at every node. Even if you only use one node. 
         ssh-copy-id -i ~/.ssh/id_rsa.pub spark01
         ...
 
-3. **PostgreSQL installation**
+4. **PostgreSQL installation**
 To transform STARQL-Queries to SQL-Queries you need a running instance of PostgeSQL at the master node. The Spark Back-End also uses a PostgreSQL database as a data input. 
