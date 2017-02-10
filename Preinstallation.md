@@ -42,4 +42,4 @@ You need a openssh-server running at every node. Even if you only use one node. 
         ...
 
 3. **PostgreSQL installation**
-To transform STARQL-Queries to SQL-Queries you need a running instance of 
+To transform STARQL-Queries to SQL-Queries you need a running instance of PostgeSQL at the master node. The Spark Back-End also uses a PostgreSQL database as a data input. 
