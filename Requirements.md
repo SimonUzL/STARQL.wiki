@@ -1,5 +1,9 @@
+<p align="center">
+  <img src="https://github.com/SimonUzL/STARQL/blob/master/Images/cluster.png" alt="Cluster example visualization"/>
+</p>
+
 # Preinstallations
-These installation instructions assume that you have a running instance of Ubuntu. Please do this at every Node you want to use to query STARQL queries.
+These installation instructions assume that you have a running instance of Ubuntu at every node. Please do this at every Node you want to use to query STARQL queries. 
 
 1. **Oracle Java 8**  
 At first it is important that you have Java 8 installed at every node. You can verify a Java installation with `java -version`. You should get something like this:
