@@ -8,11 +8,11 @@ In the above picture you can see a example of a computer cluster which consists 
 1. **Update**
 Update your node with:
 
-    sudo apt-get update && sudo apt-get -y dist-upgrade
+        sudo apt-get update && sudo apt-get -y dist-upgrade
 
-Then reboot your nodes:
+    Then reboot your nodes:
 
-    sudo reboot
+        sudo reboot
 
 1. **Oracle Java 8**  
 To run the application you need to install Java 8 at every node. You can verify a Java installation with `java -version`. You should get something like this:
