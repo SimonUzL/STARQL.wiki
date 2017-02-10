@@ -18,7 +18,7 @@ To run the application you need to install Java 8 at every node. You can verify 
         sudo apt-get update
         sudo apt-get install oracle-java8-installer
 
-2. **Hosts File**
+2. **Hosts File**  
     In the `hosts` file under `/etc/hosts` you should have at least the line:
 
         127.0.0.1    localhost
