@@ -42,7 +42,7 @@ The path should point to your Java 8 installation. After it modify the file `cor
 <configuration>
    <property>
       <name>fs.default.name</name>
-      <value>hdfs://**master**:9000</value>
+      <value>hdfs://master:9000</value>
    </property>
 </configuration>
 ````
