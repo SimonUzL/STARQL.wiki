@@ -69,6 +69,15 @@ You need a openssh-server running at every node. Even if you only use one node. 
         starql@master:~$ ssh-copy-id -i ~/.ssh/id_rsa.pub spark01
         ...
 
+1. **Disable IPv6**
+We need to disable IPv6 at every node, because hadoop does not support it. To do it you need to add the following lines to `/etc/sysctl.conf`.
+
+        # disable ipv6
+        net.ipv6.conf.all.disable_ipv6 = 1
+        net.ipv6.conf.default.disable_ipv6 = 1
+        net.ipv6.conf.lo.disable_ipv6 = 1
+
+
 1. **PostgreSQL installation**  
 To transform STARQL-Queries to SQL-Queries you need a running instance of PostgeSQL at the master node. The Spark Back-End also uses a PostgreSQL database as a data input. If you do not have installed PostgreSQL yet, then you can do it with the following command:
 
