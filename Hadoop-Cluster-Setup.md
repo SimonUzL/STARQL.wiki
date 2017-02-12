@@ -1,18 +1,16 @@
-Assume you have a cluster like you can see in the picture. You have one master node which is connected to some slave nodes (Spark00, Spark01, ...) over ssh. We have to do some steps at the master node and then at the slave nodes.
-
 <p align="center">
   <img src="https://github.com/SimonUzL/STARQL/blob/master/Images/cluster.png" alt="Cluster example visualization"/>
 </p>
 
-## Master Node
+Assume you have a cluster like you can see in the picture. You have one master node which is connected to some slave nodes (Spark00, Spark01, ...) over ssh. 
 
-At first download Apache Hadoop at the master node:
+Download Apache Hadoop at the master node:
 
     wget http://ftp.halifax.rwth-aachen.de/apache/hadoop/common/hadoop-2.7.3/hadoop-2.7.3.tar.gz
 
 Alternatively you can use this [link](http://hadoop.apache.org/releases.html) in your browser. Please select the `2.7.3` binary.
 
-After that extract it and move it to `opt`:
+Extract it and move it to `opt`:
 
     tar -xzf hadoop-2.7.3.tar.gz
     sudo mv hadoop-2.7.3 /opt/
@@ -21,18 +19,18 @@ Switch to the directory `/opt/hadoop/etc/hadoop/`:
 
     cd /opt/hadoop-2.7.3/etc/hadoop/
 
-There are a lot of configuration files. We need to edit them to get a running instance of the hadoop file system. You can use nano to modify them (Use `[Strg] + [o] + [Enter]` to save the file and `[Strg] + [x]` to exit.). Open the file with `nano hadoop-env.sh` and modify the following line:
+You can use nano to modify the configuration files (Use `[Strg] + [o] + [Enter]` to save the file and `[Strg] + [x]` to exit.). Open the file hadoop-env.sh` with `nano hadoop-env.sh` and modify the following line:
 
 ````
 JAVA_HOME=/usr/lib/jvm/java-8-oracle
 ````
-The path should point to your java installation. After it modify the file `core-site.xml`:
+The path should point to your Java 8 installation. After it modify the file `core-site.xml`:
 
 ````xml
 <configuration>
    <property>
       <name>fs.default.name</name>
-      <value>hdfs://HadoopMaster:9000</value>
+      <value>hdfs://master:9000</value>
    </property>
 </configuration>
 ````
@@ -54,13 +52,13 @@ Then modify the file `hdfs-site.xml`. You can set dfs.replication to more than 1
    </property>
 </configuration>
 ````
-If you want to use yarn too, then you have to edit the file `nano yarn-site.xml`:
+If you want to use yarn too, then you have to edit the file `yarn-site.xml` with `nano yarn-site.xml`:
 
 ````xml
 <configuration>
    <property>
       <name>yarn.resourcemanager.resource-tracker.address</name>
-      <value>spark00:8025</value>
+      <value>master:8025</value>
    </property>
    <property>
       <name>yarn.resourcemanager.scheduler.address</name>
@@ -72,7 +70,7 @@ If you want to use yarn too, then you have to edit the file `nano yarn-site.xml`
    </property>
 </configuration>
 ````
-Then `nano mapred-site.xml`:
+Then edit `mapred-site.xml` with `nano mapred-site.xml`:
 
 ````xml
 <configuration>
@@ -94,7 +92,7 @@ Create a file with the command `nano masters` and edit it:
 master
 ````
 
-Create a file with the command `nano slaves` and edit it:
+Create a file with the command `nano slaves` and edit it, when you want to use more then one node:
 
 ````
 ## List with names of the slave nodes
@@ -103,7 +101,7 @@ spark01
 spark02
 ````
 
-Use `scp` to copy the `/opt/hadoop` directory to the slave nodes. Repeat this command for all the slaves:
+Use `scp` to copy the `/opt/hadoop` directory to the slave nodes, when you want to use more then one node. Repeat this command for all the slaves:
 
 ````
 scp -r /opt/hadoop-2.7.3 spark00:/opt/
