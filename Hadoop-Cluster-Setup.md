@@ -19,7 +19,7 @@ Switch to the directory `/opt/hadoop/etc/hadoop/`:
 
     cd /opt/hadoop-2.7.3/etc/hadoop/
 
-You can use nano to modify the configuration files (Use `[Strg] + [o] + [Enter]` to save the file and `[Strg] + [x]` to exit.). Open the file hadoop-env.sh` with `nano hadoop-env.sh` and modify the following line:
+You can use nano to modify the configuration files (Use `[Strg] + [o] + [Enter]` to save the file and `[Strg] + [x]` to exit.). Open the file `hadoop-env.sh` with `nano hadoop-env.sh` and modify the following line:
 
 ````
 JAVA_HOME=/usr/lib/jvm/java-8-oracle
