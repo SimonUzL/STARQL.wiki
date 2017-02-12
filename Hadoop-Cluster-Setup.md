@@ -70,6 +70,12 @@ If you want to use yarn too, then you have to edit the file `yarn-site.xml` with
    </property>
 </configuration>
 ````
+Rename the file `mapred-site.xml.template` to `mapred-site.xml` with the command:
+
+````
+mv mapred-site.xml.template mapred-site.xml
+````
+
 Then edit `mapred-site.xml` with `nano mapred-site.xml`:
 
 ````xml
