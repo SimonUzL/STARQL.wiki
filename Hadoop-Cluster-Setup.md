@@ -18,9 +18,16 @@ Switch to the directory `/opt/`:
 user@master:~$ cd /opt/
 ````
 
+Create the folders:
+````
+user@master:~$ sudo mkdir -p /opt/hadoop_tmp/hdfs/namenode
+user@master:~$ sudo mkdir -p /opt/hadoop_tmp/hdfs/datanode
+````
+
 Change the directory permissions:
 ````
 user@master:~$ sudo chown starql:cluster -R /opt/hadoop-2.7.3/
+user@master:~$ sudo chown starql:cluster -R /opt/hadoop_tmp/
 ````
 Login as the new user:
 ````
@@ -108,7 +115,7 @@ Create a file with the command `nano masters` and edit it:
 master
 ````
 
-Create a file with the command `nano slaves` and modify it:
+Modify the `slaves` file with `nano slaves` and modify it:
 ````
 ## List with names of the slave nodes
 master
@@ -133,7 +140,16 @@ starql@master:~$ scp -r /opt/hadoop-2.7.3 spark01:/opt/
 ...
 ````
 
-# Start 
+Now create the folder `hadoop_tmp` at every slave node and set correct direcotry permissions:
+````
+user@master:~$ ssh spark00
+user@spark00:~$ cd /opt/
+user@spark00:~$ mkdir -p /opt/hadoop_tmp/hdfs/datanode
+user@spark00:~$ sudo chown starql:cluster -R hadoop_tmp/
+````
+
+# Start
+
 Now switch to `/opt/hadoop-2.7.3/` with:
 ````
 starql@master:~$ cd /opt/hadoop-2.7.3/
