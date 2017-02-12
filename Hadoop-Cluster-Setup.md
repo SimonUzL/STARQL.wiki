@@ -114,6 +114,7 @@ Create a file with the command `nano slaves` and modify it:
 master
 ````
 
+Add these lines to the file 
 # Slaves
 Do the following steps only if you want to use more than one node:
 
@@ -135,17 +136,17 @@ starql@master:~$ scp -r /opt/hadoop-2.7.3 spark01:/opt/
 # Start 
 Now switch to `/opt/hadoop-2.7.3/` with:
 ````
-cd /opt/hadoop-2.7.3/
+starql@master:~$ cd /opt/hadoop-2.7.3/
 ````
 
 Format the Hadoop File System with the command:
 ````
-sudo ./bin/hadoop namenode -format
+starql@master:~$ ./bin/hadoop namenode -format
 ````
 
 You can now start the Hadoop File System with:
 ````
-./sbin/start-dfs.sh
+starql@master:~$ ./sbin/start-dfs.sh
 ````
 
 Run the command `jps` to test for everything is working fine. You should get at least:
