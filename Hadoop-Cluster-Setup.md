@@ -119,12 +119,18 @@ Create a file with the command `nano slaves` and modify it:
 ````
 ## List with names of the slave nodes
 master
+````
+# Slaves
+Do the following steps only if you want to use more than one node:
+
+Add the names of the slaves to the `slaves` file with `nano slaves`. It should look likes this:
+````
+## List with names of the slave nodes
+master
 spark01
 spark02
 ...
 ````
-# Slaves
-Do the following steps only if you want to use more than one node:
 
 Use `scp` to copy the `/opt/hadoop` directory to the slave nodes, when you want to use more then one node. Repeat this command for all the slaves:
 ````
