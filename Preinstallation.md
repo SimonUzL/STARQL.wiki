@@ -3,16 +3,16 @@
 </p>
 
 # Preinstallation
-In the above picture you can see a example of a computer cluster which consists of several nodes. One master node and several slaves (spark00, spark01, ...). You can use these installation steps to set up only one node (master) or optional for a whole cluster. At first you need a running instance of Ubuntu at every node you want to use.
+In the above picture you can see a example of a computer cluster which consists of several nodes. One master node and several slaves (spark00, spark01, ...). You can use these installation steps to set up only one node (master) or optional for a whole cluster. You need a running instance of Ubuntu at every node you want to use.
 
 1. **Update**  
-Update your nodes with:
+Update all your nodes with:
 
-        sudo apt-get update && sudo apt-get -y dist-upgrade
+        user@master:~$ sudo apt-get update && sudo apt-get -y dist-upgrade
 
     Then reboot:
 
-        sudo reboot
+        user@master:~$ sudo reboot
 
 1. **Oracle Java 8**  
 To run the application you need to install Java 8 at every node. You can verify a Java installation with `java -version`. You should get something like this:
@@ -23,12 +23,12 @@ To run the application you need to install Java 8 at every node. You can verify 
 
     If not, then you do not have Java 8 installed. You can do it with the following commands:
 
-        sudo add-apt-repository ppa:webupd8team/java
-        sudo apt-get update
-        sudo apt-get install oracle-java8-installer
+        user@master:~$ sudo add-apt-repository ppa:webupd8team/java
+        user@master:~$ sudo apt-get update
+        user@master:~$ sudo apt-get install oracle-java8-installer
 
 1. **Hosts File**  
-    In the `hosts` file under `/etc/hosts` you should have at least the line:
+    In the `hosts` file at the master node under `/etc/hosts` you should have at least the line:
 
         127.0.0.1    localhost
 
@@ -39,30 +39,36 @@ To run the application you need to install Java 8 at every node. You can verify 
         192.168.1.100    spark01
         ...
 
-1. **Configuring SSH**  
-You need a openssh-server running at every node. Even if you only use one node. You can do it with the command:
+1. **User**
+To avoid security issues you should add a new user and a new group:
 
-        sudo apt-get install -y openssh-server
+        user@master:~$ sudo addgroup cluster
+        user@master:~$ sudo adduser --ingroup cluster starql
+
+1. **Configuring SSH**  
+You need a openssh-server running at every node. Login as the new user with `sudo -u starql`. Even if you only use one node. You can do it with the command:
+
+        user@master:~$ sudo apt-get install -y openssh-server
 
     Then you can generate a ssh key pair with the following command:
 
-        ssh-keygen -t rsa -b 4096
+        starql@master:~$ ssh-keygen -t rsa -b 4096
 
     At the master node you need to add the generated public key to the list of authorized keys with the following command:
 
-        ssh-copy-id -i ~/.ssh/id_rsa.pub localhost
+        starql@master:~$ ssh-copy-id -i ~/.ssh/id_rsa.pub localhost
 
     You can test it with the command:
 
-        ssh localhost
+        starql@master:~$ ssh localhost
 
     If you want to use more than one node, you need to copy the public key to the list of authorized keys at every slave node. You can do it with the following commands:
 
-        ssh-copy-id -i ~/.ssh/id_rsa.pub spark00
-        ssh-copy-id -i ~/.ssh/id_rsa.pub spark01
+        starql@master:~$ ssh-copy-id -i ~/.ssh/id_rsa.pub spark00
+        starql@master:~$ ssh-copy-id -i ~/.ssh/id_rsa.pub spark01
         ...
 
 1. **PostgreSQL installation**  
 To transform STARQL-Queries to SQL-Queries you need a running instance of PostgeSQL at the master node. The Spark Back-End also uses a PostgreSQL database as a data input. If you do not have installed PostgreSQL yet, then you can do it with the following command:
 
-        sudo apt-get install postgresql
+        user@master: sudo apt-get install postgresql
