@@ -168,5 +168,8 @@ starql@master:~$ ./sbin/start-dfs.sh
 Run the command `jps` to test for everything is working fine. You should get at least:
 
 ````
-
+8113 Jps
+7818 DataNode
+7677 NameNode
+7997 SecondaryNameNode
 ````
