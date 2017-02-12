@@ -123,6 +123,8 @@ spark01
 spark02
 ...
 ````
+# Slaves
+Do the following steps only if you want to use more than one node:
 
 Use `scp` to copy the `/opt/hadoop` directory to the slave nodes, when you want to use more then one node. Repeat this command for all the slaves:
 ````
