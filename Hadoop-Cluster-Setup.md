@@ -127,6 +127,11 @@ Now switch to `/opt/hadoop-2.7.3/` with:
 ````
 cd /opt/hadoop-2.7.3/
 ````
+Format the Hadoop File System with the command:
+
+````
+./bin/hadoop fs -namenode format
+````
 
 You can now start the Hadoop File System with:
 
