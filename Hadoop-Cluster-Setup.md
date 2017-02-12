@@ -4,6 +4,9 @@
 
 Assume you have a cluster like you can see in the picture. You have one master node which is connected to some slave nodes (Spark00, Spark01, ...) over ssh. 
 
+# Master
+Do the following steps only at the master node and also if you want to use only one node:
+
 Add a new group and a user to avoid security issues:
 ````
 sudo addgroup hadoop
