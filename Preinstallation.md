@@ -51,7 +51,7 @@ You need a openssh-server running at every node. Even if you only use one node. 
 
         user@master:~$ sudo apt-get install -y openssh-server
 
-    Login as the new user with `sudo -u starql`. Then you can generate a ssh key pair with the following command:
+    Login as the new user with `sudo su starql`. Then you can generate a ssh key pair with the following command:
 
         starql@master:~$ ssh-keygen -t rsa -b 4096
 
