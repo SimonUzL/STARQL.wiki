@@ -2,41 +2,34 @@
   <img src="https://github.com/SimonUzL/STARQL/blob/master/Images/cluster.png" alt="Cluster example visualization"/>
 </p>
 
-Assume you have a cluster like you can see in the picture. You have one master node which is connected to some slave nodes (Spark00, Spark01, ...) over ssh. 
-
 # Master
 Do the following steps only at the master node and also if you want to use only one node:
 
-Add a new group and a user to avoid security issues:
-````
-sudo addgroup hadoop
-sudo adduser --ingroup hadoop hduser
-````
 Download Apache Hadoop at the master node. You can use this [link](http://hadoop.apache.org/releases.html) in your browser. Please select the `2.7.3` binary.
 
 Extract it and move it to `opt`:
 ````
-tar -xzf hadoop-2.7.3.tar.gz
-sudo mv hadoop-2.7.3 /opt/
+user@master:~$ tar -xzf hadoop-2.7.3.tar.gz
+user@master:~$ sudo mv hadoop-2.7.3 /opt/
 ````
 
 Switch to the directory `/opt/`:
 ````
-cd /opt/
+user@master:~$ cd /opt/
 ````
 
 Change the directory permissions:
 ````
-sudo chown hduser:hadoop -R /opt/hadoop-2.7.3/
+user@master:~$ sudo chown starql:cluster -R /opt/hadoop-2.7.3/
 ````
-Login as the new hduser:
+Login as the new user:
 ````
-sudo -u hduser
+user@master:~$ sudo su starql
 ````
 
 Switch to the directory `/opt/hadoop-2.7.3/etc/hadoop/`:
 ````
-cd /opt/hadoop-2.7.3/etc/hadoop/
+starql@master:~$ cd /opt/hadoop-2.7.3/etc/hadoop/
 ````
 
 You can use nano to modify the configuration files (Use `[Strg] + [o] + [Enter]` to save the file and `[Strg] + [x]` to exit.). Open the file `hadoop-env.sh` with `nano hadoop-env.sh` and modify the following line:
@@ -92,7 +85,7 @@ If you want to use yarn too, then you have to edit the file `yarn-site.xml` with
 
 Rename the file `mapred-site.xml.template` to `mapred-site.xml` with the command:
 ````
-mv mapred-site.xml.template mapred-site.xml
+starql@master:~$ mv mapred-site.xml.template mapred-site.xml
 ````
 
 Then edit `mapred-site.xml` with `nano mapred-site.xml`:
@@ -120,31 +113,26 @@ Create a file with the command `nano slaves` and modify it:
 ## List with names of the slave nodes
 master
 ````
+
 # Slaves
 Do the following steps only if you want to use more than one node:
 
-Add the names of the slaves to the `slaves` file with `nano slaves`. It should look likes this:
+Add the names of the slaves to the `slaves` file with `nano slaves` and remove the master. It should look likes this:
 ````
 ## List with names of the slave nodes
-master
+spark00
 spark01
-spark02
 ...
 ````
 
-Use `scp` to copy the `/opt/hadoop` directory to the slave nodes, when you want to use more then one node. Repeat this command for all the slaves:
+Use `scp` to copy the `/opt/hadoop-2.7.3/` directory to the slave nodes, when you want to use more then one node. Repeat this command for all the slaves:
 ````
-scp -r /opt/hadoop-2.7.3 spark00:/opt/
-````
-
-Hadoop is now correctly configured for our needs. We need to disable IPv6, because hadoop does not support it. To do it you need to add the following lines to `/etc/sysctl.conf`.
-````
-# disable ipv6
-net.ipv6.conf.all.disable_ipv6 = 1
-net.ipv6.conf.default.disable_ipv6 = 1
-net.ipv6.conf.lo.disable_ipv6 = 1
+starql@master:~$ scp -r /opt/hadoop-2.7.3 spark00:/opt/
+starql@master:~$ scp -r /opt/hadoop-2.7.3 spark01:/opt/
+...
 ````
 
+# Start 
 Now switch to `/opt/hadoop-2.7.3/` with:
 ````
 cd /opt/hadoop-2.7.3/
