@@ -81,4 +81,9 @@ We need to disable IPv6 at every node, because hadoop does not support it. To do
 1. **PostgreSQL installation**  
 To transform STARQL-Queries to SQL-Queries you need a running instance of PostgeSQL at the master node. The Spark Back-End also uses a PostgreSQL database as a data input. If you do not have installed PostgreSQL yet, then you can do it with the following command:
 
-        user@master: sudo apt-get install postgresql
+        user@master:~$ sudo apt-get install postgresql
+
+1. **Reboot**
+Reboot all your nodes:
+
+        user@master:~$ sudo reboot
