@@ -130,11 +130,17 @@ cd /opt/hadoop-2.7.3/
 Format the Hadoop File System with the command:
 
 ````
-./bin/hadoop fs namenode -format
+sudo ./bin/hadoop namenode -format
 ````
 
 You can now start the Hadoop File System with:
 
 ````
 ./sbin/start-dfs.sh
+````
+
+Run the command `jps` to test for everything is working fine. You should get at least:
+
+````
+
 ````
