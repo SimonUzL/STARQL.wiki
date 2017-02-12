@@ -5,12 +5,12 @@
 # Preinstallation
 In the above picture you can see a example of a computer cluster which consists of several nodes. One master node and several slaves (spark00, spark01, ...). You can use these installation steps to set up only one node (master) or optional for a whole cluster. At first you need a running instance of Ubuntu at every node you want to use.
 
-1. **Update**
-Update your node with:
+1. **Update**  
+Update your nodes with:
 
         sudo apt-get update && sudo apt-get -y dist-upgrade
 
-    Then reboot your nodes:
+    Then reboot:
 
         sudo reboot
 
@@ -48,7 +48,7 @@ You need a openssh-server running at every node. Even if you only use one node. 
 
         ssh-keygen -t rsa -b 4096
 
-    At the master node you need to add the generated key to the list of authorized keys with the following command:
+    At the master node you need to add the generated public key to the list of authorized keys with the following command:
 
         ssh-copy-id -i ~/.ssh/id_rsa.pub localhost
 
@@ -56,13 +56,13 @@ You need a openssh-server running at every node. Even if you only use one node. 
 
         ssh localhost
 
-    If you want to use more than one node, you need to copy the key to the list of authorized keys at every slave node. You can to it like this:
+    If you want to use more than one node, you need to copy the public key to the list of authorized keys at every slave node. You can do it with the following commands:
 
         ssh-copy-id -i ~/.ssh/id_rsa.pub spark00
         ssh-copy-id -i ~/.ssh/id_rsa.pub spark01
         ...
 
 1. **PostgreSQL installation**  
-To transform STARQL-Queries to SQL-Queries you need a running instance of PostgeSQL at the master node. The Spark Back-End also uses a PostgreSQL database as a data input. If you dont have installed Postgres yet, then you can do it with the following command:
+To transform STARQL-Queries to SQL-Queries you need a running instance of PostgeSQL at the master node. The Spark Back-End also uses a PostgreSQL database as a data input. If you do not have installed PostgreSQL yet, then you can do it with the following command:
 
-        sudo apt-get install postgresql postgresql-client
+        sudo apt-get install postgresql
