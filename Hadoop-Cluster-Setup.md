@@ -173,3 +173,9 @@ Run the command `jps` to test for everything is working fine. You should get at 
 7677 NameNode
 7997 SecondaryNameNode
 ````
+
+If not, then something went wrong:
+* Check that you have set the correct directory permissions. 
+* In the config files you have to set the name of the `master` correctly. Do not use `master`, when your master has a different name.
+
+You can now visit `http://localhost:50070` in the Browser at your master node.
