@@ -35,22 +35,23 @@ To run the application you need to install Java 8 at every node. You can verify 
     Please add your slave nodes to the list if you want to use more then one node. It should look like this:
 
         127.0.0.1        localhost
+        127.0.1.1        home
         192.168.1.100    spark00
         192.168.1.100    spark01
         ...
 
 1. **User**
-To avoid security issues you should add a new user and a new group:
+To avoid security issues you should add a new user and a new group at every node you want to use:
 
         user@master:~$ sudo addgroup cluster
         user@master:~$ sudo adduser --ingroup cluster starql
 
 1. **Configuring SSH**  
-You need a openssh-server running at every node. Login as the new user with `sudo -u starql`. Even if you only use one node. You can do it with the command:
+You need a openssh-server running at every node. Even if you only use one node. You can do it with the command:
 
         user@master:~$ sudo apt-get install -y openssh-server
 
-    Then you can generate a ssh key pair with the following command:
+    Login as the new user with `sudo -u starql`. Then you can generate a ssh key pair with the following command:
 
         starql@master:~$ ssh-keygen -t rsa -b 4096
 
