@@ -83,7 +83,7 @@ To transform STARQL-Queries to SQL-Queries you need a running instance of Postge
 
         user@master:~$ sudo apt-get install postgresql
 
-1. **Reboot**
+1. **Reboot**  
 Reboot all your nodes:
 
         user@master:~$ sudo reboot
