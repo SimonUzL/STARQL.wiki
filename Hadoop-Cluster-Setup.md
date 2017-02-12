@@ -9,36 +9,39 @@ Add a new group and a user to avoid security issues:
 sudo addgroup hadoop
 sudo adduser --ingroup hadoop hduser
 ````
-Download Apache Hadoop at the master node:
-````
-wget http://ftp.halifax.rwth-aachen.de/apache/hadoop/common/hadoop-2.7.3/hadoop-2.7.3.tar.gz
-````
-Alternatively you can use this [link](http://hadoop.apache.org/releases.html) in your browser. Please select the `2.7.3` binary.
+Download Apache Hadoop at the master node. You can use this [link](http://hadoop.apache.org/releases.html) in your browser. Please select the `2.7.3` binary.
 
 Extract it and move it to `opt`:
 ````
 tar -xzf hadoop-2.7.3.tar.gz
 sudo mv hadoop-2.7.3 /opt/
 ````
+
 Switch to the directory `/opt/`:
 ````
 cd /opt/
 ````
+
 Change the directory permissions:
 ````
 sudo chown hduser:hadoop -R /opt/hadoop-2.7.3/
 ````
-Switch to the directory `/opt/hadoop-2.7.3/etc/hadoop/`:
+Login as the new hduser:
+````
+sudo -u hduser
+````
 
-    cd /opt/hadoop-2.7.3/etc/hadoop/
+Switch to the directory `/opt/hadoop-2.7.3/etc/hadoop/`:
+````
+cd /opt/hadoop-2.7.3/etc/hadoop/
+````
 
 You can use nano to modify the configuration files (Use `[Strg] + [o] + [Enter]` to save the file and `[Strg] + [x]` to exit.). Open the file `hadoop-env.sh` with `nano hadoop-env.sh` and modify the following line:
-
 ````
 JAVA_HOME=/usr/lib/jvm/java-8-oracle
 ````
-The path should point to your Java 8 installation. After it modify the file `core-site.xml`:
 
+The path should point to your Java 8 installation. After it modify the file `core-site.xml`:
 ````xml
 <configuration>
    <property>
@@ -47,8 +50,8 @@ The path should point to your Java 8 installation. After it modify the file `cor
    </property>
 </configuration>
 ````
-Then modify the file `hdfs-site.xml`. You can set dfs.replication to more than 1 for a better reliability. 3 should be enough.
 
+Then modify the file `hdfs-site.xml`. You can set dfs.replication to more than 1 for a better reliability. 3 should be enough.
 ````xml
 <configuration>
    <property>
@@ -65,8 +68,8 @@ Then modify the file `hdfs-site.xml`. You can set dfs.replication to more than 1
    </property>
 </configuration>
 ````
-If you want to use yarn too, then you have to edit the file `yarn-site.xml` with `nano yarn-site.xml`:
 
+If you want to use yarn too, then you have to edit the file `yarn-site.xml` with `nano yarn-site.xml`:
 ````xml
 <configuration>
    <property>
@@ -83,14 +86,13 @@ If you want to use yarn too, then you have to edit the file `yarn-site.xml` with
    </property>
 </configuration>
 ````
-Rename the file `mapred-site.xml.template` to `mapred-site.xml` with the command:
 
+Rename the file `mapred-site.xml.template` to `mapred-site.xml` with the command:
 ````
 mv mapred-site.xml.template mapred-site.xml
 ````
 
 Then edit `mapred-site.xml` with `nano mapred-site.xml`:
-
 ````xml
 <configuration>
    <property>
@@ -105,29 +107,26 @@ Then edit `mapred-site.xml` with `nano mapred-site.xml`:
 ````
 
 Create a file with the command `nano masters` and edit it:
-
 ````
 ## Name of the master node
 master
 ````
 
-Create a file with the command `nano slaves` and edit it, when you want to use more then one node:
-
+Create a file with the command `nano slaves` and modify it:
 ````
 ## List with names of the slave nodes
-spark00
+master
 spark01
 spark02
+...
 ````
 
 Use `scp` to copy the `/opt/hadoop` directory to the slave nodes, when you want to use more then one node. Repeat this command for all the slaves:
-
 ````
 scp -r /opt/hadoop-2.7.3 spark00:/opt/
 ````
 
 Hadoop is now correctly configured for our needs. We need to disable IPv6, because hadoop does not support it. To do it you need to add the following lines to `/etc/sysctl.conf`.
-
 ````
 # disable ipv6
 net.ipv6.conf.all.disable_ipv6 = 1
@@ -136,18 +135,16 @@ net.ipv6.conf.lo.disable_ipv6 = 1
 ````
 
 Now switch to `/opt/hadoop-2.7.3/` with:
-
 ````
 cd /opt/hadoop-2.7.3/
 ````
-Format the Hadoop File System with the command:
 
+Format the Hadoop File System with the command:
 ````
 sudo ./bin/hadoop namenode -format
 ````
 
 You can now start the Hadoop File System with:
-
 ````
 ./sbin/start-dfs.sh
 ````
