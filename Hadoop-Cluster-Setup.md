@@ -4,18 +4,31 @@
 
 Assume you have a cluster like you can see in the picture. You have one master node which is connected to some slave nodes (Spark00, Spark01, ...) over ssh. 
 
+Add a new group and a user to avoid security issues:
+````
+sudo addgroup hadoop
+sudo adduser --ingroup hadoop hduser
+````
 Download Apache Hadoop at the master node:
-
-    wget http://ftp.halifax.rwth-aachen.de/apache/hadoop/common/hadoop-2.7.3/hadoop-2.7.3.tar.gz
-
+````
+wget http://ftp.halifax.rwth-aachen.de/apache/hadoop/common/hadoop-2.7.3/hadoop-2.7.3.tar.gz
+````
 Alternatively you can use this [link](http://hadoop.apache.org/releases.html) in your browser. Please select the `2.7.3` binary.
 
 Extract it and move it to `opt`:
-
-    tar -xzf hadoop-2.7.3.tar.gz
-    sudo mv hadoop-2.7.3 /opt/
-
-Switch to the directory `/opt/hadoop/etc/hadoop/`:
+````
+tar -xzf hadoop-2.7.3.tar.gz
+sudo mv hadoop-2.7.3 /opt/
+````
+Switch to the directory `/opt/`:
+````
+cd /opt/
+````
+Change the directory permissions:
+````
+sudo chown hduser:hadoop -R /opt/hadoop-2.7.3/
+````
+Switch to the directory `/opt/hadoop-2.7.3/etc/hadoop/`:
 
     cd /opt/hadoop-2.7.3/etc/hadoop/
 
