@@ -19,12 +19,12 @@ starql@master:~$ cd /opt/spark-2.1.0-bin-hadoop2.7/conf/
 ````
 
 Rename some files:
-    ````bash
-    starql@master:~$ mv log4j.properties.template log4j.properties
-    starql@master:~$ mv spark-env.sh.template spark-env.sh
-    starql@master:~$ mv slaves.template slaves
-    starql@master:~$ mv spark-defaults.conf.template spark-defaults.conf
-    ````
+````bash
+starql@master:~$ mv log4j.properties.template log4j.properties
+starql@master:~$ mv spark-env.sh.template spark-env.sh
+starql@master:~$ mv slaves.template slaves
+starql@master:~$ mv spark-defaults.conf.template spark-defaults.conf
+````
 
 1. **log4j.properties**  
 Set the line `log4j.rootCategory=INFO, console` to `log4j.rootCategory=ERROR, console` for a better usability.
