@@ -54,7 +54,7 @@ The path should point to your Java 8 installation. After it modify the file `cor
 </configuration>
 ````
 
-Then modify the file `hdfs-site.xml`. You can set dfs.replication to more than 1 for a better reliability. 3 should be enough.
+Then modify the file `hdfs-site.xml`. You can set dfs.replication to more than 1 for a better reliability. It only makes sense, when you use more than one node.
 ````xml
 <configuration>
    <property>
