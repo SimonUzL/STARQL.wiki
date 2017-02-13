@@ -2,7 +2,6 @@
   <img src="https://github.com/SimonUzL/STARQL/blob/master/Images/cluster.png" alt="Cluster example visualization"/>
 </p>
 
-# Preinstallation
 In the above picture you can see a example of a computer cluster which consists of several nodes. One master node and several slaves (spark00, spark01, ...). You can use these installation steps to set up only one node (master) or optional for a whole cluster. You need a running instance of Ubuntu at every node you want to use.
 
 1. **Update**  
