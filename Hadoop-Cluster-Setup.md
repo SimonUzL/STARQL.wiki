@@ -121,7 +121,6 @@ Modify the `slaves` file with `nano slaves` and modify it:
 master
 ````
 
-Add these lines to the file 
 # Slaves
 Do the following steps only if you want to use more than one node:
 
