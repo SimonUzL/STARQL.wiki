@@ -19,49 +19,50 @@ starql@master:~$ cd /opt/spark-2.1.0-bin-hadoop2.7/conf/
 ````
 
 Rename some files:
-````
-starql@master:~$ mv log4j.properties.template log4j.properties
-starql@master:~$ mv spark-env.sh.template spark-env.sh
-starql@master:~$ mv slaves.template slaves
-starql@master:~$ mv spark-defaults.conf.template spark-defaults.conf
-````
+    ````
+    starql@master:~$ mv log4j.properties.template log4j.properties
+    starql@master:~$ mv spark-env.sh.template spark-env.sh
+    starql@master:~$ mv slaves.template slaves
+    starql@master:~$ mv spark-defaults.conf.template spark-defaults.conf
+    ````
+
 1. **log4j.properties**  
 Set the line `log4j.rootCategory=INFO, console` to `log4j.rootCategory=ERROR, console` for a better usability.
 
 1. **slaves**
 When you only want to use the master node, then your `slaves` file should look like this:
-````
-master
-````
+    ````
+    master
+    ````
 
-When you want to use more than one node, then it should look like this:
-````
-spark00
-spark01
-....
-````
+    When you want to use more than one node, then it should look like this:
+    ````
+    spark00
+    spark01
+    ....
+    ````
 
 1. **spark-env.sh**
 When you just use one node and want to test starql, then the is no need to modify this file. But when you use more then on node, then you should. Assume the master node has 10 GB of Ram and the slaves have each 4 Cores with 8 GB of Ram. Then we recommend these settings:
-````bash
-export SPARK_EXECUTOR_CORES=3
-export SPARK_EXECUTOR_MEMORY=6G
-export SPARK_DRIVER_MEMORY=8G
-export SPARK_MASTER_HOST=master
-````
+    ````bash
+    export SPARK_EXECUTOR_CORES=3
+    export SPARK_EXECUTOR_MEMORY=6G
+    export SPARK_DRIVER_MEMORY=8G
+    export SPARK_MASTER_HOST=master
+    ````
 
-Note that you should leave at least one core and 2 GB of Ram for the OS and Hadoop.
+    Note that you should leave at least one core and 2 GB of Ram for the OS and Hadoop.
 
-When you work with a huge amount of data, then you can add local disks with:
-````bash
-export SPARK_LOCAL_DIRS=
-````
+    When you work with a huge amount of data, then you can add local disks with:
+    ````bash
+    export SPARK_LOCAL_DIRS=
+    ````
 
 1. **spark-defaults.conf**
 When you work with a lot of data, then the correct partitioning is very important. There is no formula for doing it right. The correct partitioning depends on your STARQL Query, your data input and the hardware you use. When you only want to use one node and you use a small amount of data for a test, then you do not have to modify the file. But when you use more than one node and you are not sure which settings you should use, then we recommend these for a first try:
 
-Data size       | spark.default.parallelism | spark.sql.shuffle.partitions
---------------- | ------------------------- | ----------------------------
-0 GB to 1 GB    | -                         | 200
-1 GB to 80 GB   | 10000                     | 3000
-80 GB to 200 GB | 10000                     | 6000
+    Data size       | spark.default.parallelism | spark.sql.shuffle.partitions
+    --------------- | ------------------------- | ----------------------------
+    0 GB to 1 GB    | -                         | 200
+    1 GB to 80 GB   | 10000                     | 3000
+    80 GB to 200 GB | 10000                     | 6000
