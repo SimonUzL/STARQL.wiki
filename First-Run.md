@@ -7,4 +7,7 @@ user@master:~$ git clone git@github.com:SimonUzL/STARQL.git
 ````
 
 Switch to the directory `/STARQL/Spark/` and build the project with maven:
+````bash
+user@master:~$ cd /STARQL/Spark/
+````
  
