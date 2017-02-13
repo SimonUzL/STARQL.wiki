@@ -5,7 +5,7 @@
 # Master
 Do the following steps only at the master node and also if you want to use only one node:
 
-Download Apache Hadoop at the master node. You can use this [link](http://hadoop.apache.org/releases.html) in your browser. Please select the `2.7.3` binary.
+Download Apache Hadoop. You can use this [link](http://hadoop.apache.org/releases.html) in your browser. Please select the `2.7.3` binary.
 
 Extract it and move it to `opt`:
 ````
