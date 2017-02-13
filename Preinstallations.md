@@ -6,12 +6,14 @@ In the above picture you can see a example of a computer cluster which consists 
 
 1. **Update**  
 Update all your nodes with:
-
-        user@master:~$ sudo apt-get update && sudo apt-get -y dist-upgrade
+    ````bash
+    user@master:~$ sudo apt-get update && sudo apt-get -y dist-upgrade
+    ````
 
     Then reboot:
-
-        user@master:~$ sudo reboot
+    ````bash
+    user@master:~$ sudo reboot
+    ````
 
 1. **Oracle Java 8**  
 To run the application you need to install Java 8 at every node. You can verify a Java installation with `java -version`. You should get something like this:
@@ -21,10 +23,11 @@ To run the application you need to install Java 8 at every node. You can verify 
         Java HotSpot(TM) 64-Bit Server VM (build 25.121-b13, mixed mode)
 
     If not, then you do not have Java 8 installed. You can do it with the following commands:
-
-        user@master:~$ sudo add-apt-repository ppa:webupd8team/java
-        user@master:~$ sudo apt-get update
-        user@master:~$ sudo apt-get install oracle-java8-installer
+    ````bash
+    user@master:~$ sudo add-apt-repository ppa:webupd8team/java
+    user@master:~$ sudo apt-get update
+    user@master:~$ sudo apt-get install oracle-java8-installer
+    ````
 
 1. **Hosts File**  
     In the `hosts` file at the master node under `/etc/hosts` you should have at least the line:
@@ -41,48 +44,56 @@ To run the application you need to install Java 8 at every node. You can verify 
 
 1. **User**
 To avoid security issues you should add a new user and a new group at every node you want to use:
-
-        user@master:~$ sudo addgroup cluster
-        user@master:~$ sudo adduser --ingroup cluster starql
+    ````bash
+    user@master:~$ sudo addgroup cluster
+    user@master:~$ sudo adduser --ingroup cluster starql
+    ````
 
 1. **Configuring SSH**  
 You need a openssh-server running at every node. Even if you only use one node. You can do it with the command:
-
-        user@master:~$ sudo apt-get install -y openssh-server
+    ````bash    
+    user@master:~$ sudo apt-get install -y openssh-server
+    ````
 
     Login as the new user with `sudo su starql`. Then you can generate a ssh key pair with the following command:
-
-        starql@master:~$ ssh-keygen -t rsa -b 4096
+    ````bash
+    starql@master:~$ ssh-keygen -t rsa -b 4096
+    ````
 
     At the master node you need to add the generated public key to the list of authorized keys with the following command:
-
-        starql@master:~$ ssh-copy-id -i ~/.ssh/id_rsa.pub localhost
+    ````bash
+    starql@master:~$ ssh-copy-id -i ~/.ssh/id_rsa.pub localhost
+    ````
 
     You can test it with the command:
-
-        starql@master:~$ ssh localhost
+    ````bash
+    starql@master:~$ ssh localhost
+    ````
 
     If you want to use more than one node, you need to copy the public key to the list of authorized keys at every slave node. You can do it with the following commands:
-
-        starql@master:~$ ssh-copy-id -i ~/.ssh/id_rsa.pub spark00
-        starql@master:~$ ssh-copy-id -i ~/.ssh/id_rsa.pub spark01
-        ...
+    ````bash
+    starql@master:~$ ssh-copy-id -i ~/.ssh/id_rsa.pub spark00
+    starql@master:~$ ssh-copy-id -i ~/.ssh/id_rsa.pub spark01
+    ...
+    ````
 
 1. **Disable IPv6**
 We need to disable IPv6 at every node, because hadoop does not support it. To do it you need to add the following lines to `/etc/sysctl.conf`.
-
-        # disable ipv6
-        net.ipv6.conf.all.disable_ipv6 = 1
-        net.ipv6.conf.default.disable_ipv6 = 1
-        net.ipv6.conf.lo.disable_ipv6 = 1
-
+    ````bash
+    # disable ipv6
+    net.ipv6.conf.all.disable_ipv6 = 1
+    net.ipv6.conf.default.disable_ipv6 = 1
+    net.ipv6.conf.lo.disable_ipv6 = 1
+    ````
 
 1. **PostgreSQL installation**  
 To transform STARQL-Queries to SQL-Queries you need a running instance of PostgeSQL at the master node. The Spark Back-End also uses a PostgreSQL database as a data input. If you do not have installed PostgreSQL yet, then you can do it with the following command:
-
-        user@master:~$ sudo apt-get install postgresql
+    ````bash
+    user@master:~$ sudo apt-get install postgresql
+    ````
 
 1. **Reboot**  
 Reboot all your nodes:
-
-        user@master:~$ sudo reboot
+    ````bash
+    user@master:~$ sudo reboot
+    ````
