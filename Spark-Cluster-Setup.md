@@ -3,20 +3,28 @@
 </p>
 
 **Install Apache Spark**  
-You can download Apache Spark with the following command:
-
-    wget http://d3kbcqa49mib13.cloudfront.net/spark-2.1.0-bin-hadoop2.7.tgz
-
-Or you use this [link](http://spark.apache.org/downloads.html). Please choose the version `2.1.0` and `Pre-built for Hadoop 2.7 and later`.
+You can download Apache Spark from this [link](http://spark.apache.org/downloads.html). Please choose the version `2.1.0` and `Pre-built for Hadoop 2.7 and later`.
 
 Extract it and copy it to `/opt/`:
+````
+user@master:~$ tar -xzf spark-2.1.0-bin-hadoop2.7.tgz
+user@master:~$ sudo mv spark-2.1.0-bin-hadoop2.7 /opt/
+````
 
-    tar -xzf spark-2.1.0-bin-hadoop2.7.tgz
-    sudo mv spark-2.1.0-bin-hadoop2.7 /opt/
+Set the correct directory permissions and switch to `/opt/spark-2.1.0-bin-hadoop2.7/conf/` with:
+````
+user@master:~$ sudo chown starql:cluster -R /opt/spark-2.1.0-bin-hadoop2.7/
+user@master:~$ sudo su starql
+starql@master:~$ cd /opt/spark-2.1.0-bin-hadoop2.7/conf/
+````
 
-Now its time to do some configurations on spark. At first rename a file we need:
-
-    mv /opt/spark-2.1.0-bin-hadoop2.7/conf/log4j.properties.template /opt/spark-2.1.0-bin-hadoop2.7/conf/log4j.properties
+Rename some files:
+````
+starql@master:~$ mv log4j.properties.template log4j.properties
+starql@master:~$ mv spark-env.sh.template spark-env.sh
+starql@master:~$ mv slaves.template slaves
+starql@master:~$ mv spark-defaults.conf.template spark-defaults.conf
+````
 
 Set the line `log4j.rootCategory=INFO, console` to `log4j.rootCategory=ERROR, console` for a better usability.
 
