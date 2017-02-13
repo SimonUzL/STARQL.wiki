@@ -4,4 +4,4 @@ You can compute STARQL Queries with two available Back-Ends:
 You can transform STARQL queries directly into PostgreSQL queries.
 
 2. **Apache Spark**
-You can also use [Apache Spark](http://spark.apache.org/) to query STARQL queries. 
+You can also use [Apache Spark](http://spark.apache.org/) to query STARQL queries. To to this you need a running instance of the [Hadoop Files System](http://hadoop.apache.org/) and Spark. To install Hadoop and Spark you have to to at first some
