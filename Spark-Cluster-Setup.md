@@ -60,7 +60,7 @@ export SPARK_LOCAL_DIRS=
 1. **spark-defaults.conf**
 When you work with a lot of data, then the correct partitioning is very important. There is no formula for doing it right. The correct partitioning depends on your STARQL Query, your data input and the hardware you use. When you only want to use one node and you use a small amount of data for a test, then you do not have to modify the file. But when you use more than one node and you are not sure which settings you should use, then we recommend these for a first try:
 
-~Data size      | spark.default.parallelism | spark.sql.shuffle.partitions
+Data size       | spark.default.parallelism | spark.sql.shuffle.partitions
 --------------- | ------------------------- | ----------------------------
 0 GB to 1 GB    | -                         | 200
 1 GB to 80 GB   | 10000                     | 3000
