@@ -19,7 +19,7 @@ starql@master:~$ cd /opt/spark-2.1.0-bin-hadoop2.7/conf/
 ````
 
 Rename some files:
-    ````
+    ````bash
     starql@master:~$ mv log4j.properties.template log4j.properties
     starql@master:~$ mv spark-env.sh.template spark-env.sh
     starql@master:~$ mv slaves.template slaves
