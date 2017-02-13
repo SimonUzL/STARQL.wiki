@@ -8,39 +8,39 @@ Do the following steps only at the master node and also if you want to use only 
 Download Apache Hadoop. You can use this [link](http://hadoop.apache.org/releases.html) in your browser. Please select the `2.7.3` binary.
 
 Extract it and move it to `opt`:
-````
+````bash
 user@master:~$ tar -xzf hadoop-2.7.3.tar.gz
 user@master:~$ sudo mv hadoop-2.7.3 /opt/
 ````
 
 Switch to the directory `/opt/`:
-````
+````bash
 user@master:~$ cd /opt/
 ````
 
-Create the folders:
-````
+Create folders for the namenode and the datanode:
+````bash
 user@master:~$ sudo mkdir -p /opt/hadoop_tmp/hdfs/namenode
 user@master:~$ sudo mkdir -p /opt/hadoop_tmp/hdfs/datanode
 ````
 
 Change the directory permissions:
-````
+````bash
 user@master:~$ sudo chown starql:cluster -R /opt/hadoop-2.7.3/
 user@master:~$ sudo chown starql:cluster -R /opt/hadoop_tmp/
 ````
 Login as the new user:
-````
+````bash
 user@master:~$ sudo su starql
 ````
 
 Switch to the directory `/opt/hadoop-2.7.3/etc/hadoop/`:
-````
+````bash
 starql@master:~$ cd /opt/hadoop-2.7.3/etc/hadoop/
 ````
 
 You can use nano to modify the configuration files (Use `[Strg] + [o] + [Enter]` to save the file and `[Strg] + [x]` to exit.). Open the file `hadoop-env.sh` with `nano hadoop-env.sh` and modify the following line:
-````
+````bash
 export JAVA_HOME=/usr/lib/jvm/java-8-oracle
 ````
 
@@ -91,7 +91,7 @@ If you want to use yarn too, then you have to edit the file `yarn-site.xml` with
 ````
 
 Rename the file `mapred-site.xml.template` to `mapred-site.xml` with the command:
-````
+````bash
 starql@master:~$ mv mapred-site.xml.template mapred-site.xml
 ````
 
@@ -110,13 +110,13 @@ Then edit `mapred-site.xml` with `nano mapred-site.xml`:
 ````
 
 Create a file with the command `nano masters` and edit it:
-````
+````bash
 ## Name of the master node
 master
 ````
 
 Modify the `slaves` file with `nano slaves` and modify it:
-````
+````bash
 ## List with names of the slave nodes
 master
 ````
@@ -125,7 +125,7 @@ master
 Do the following steps only if you want to use more than one node:
 
 Add the names of the slaves to the `slaves` file with `nano slaves` and remove the master. It should look like this:
-````
+````bash
 ## List with names of the slave nodes
 spark00
 spark01
@@ -133,14 +133,14 @@ spark01
 ````
 
 Use `scp` to copy the `/opt/hadoop-2.7.3/` directory to the slave nodes, when you want to use more then one node. Repeat this command for all the slaves:
-````
+````bash
 starql@master:~$ scp -r /opt/hadoop-2.7.3 spark00:/opt/
 starql@master:~$ scp -r /opt/hadoop-2.7.3 spark01:/opt/
 ...
 ````
 
 Now create the folder `datanode` at every slave node and set the correct directory permissions:
-````
+````bash
 user@master:~$ ssh spark00
 user@spark00:~$ cd /opt/
 user@spark00:~$ mkdir -p /opt/hadoop_tmp/hdfs/datanode
@@ -150,17 +150,17 @@ user@spark00:~$ sudo chown starql:cluster -R hadoop_tmp/
 # Start
 
 Now switch to `/opt/hadoop-2.7.3/` with:
-````
+````bash
 starql@master:~$ cd /opt/hadoop-2.7.3/
 ````
 
 Format the Hadoop File System with the command:
-````
+````bash
 starql@master:~$ ./bin/hadoop namenode -format
 ````
 
 You can now start the Hadoop File System with:
-````
+````bash
 starql@master:~$ ./sbin/start-dfs.sh
 ````
 
