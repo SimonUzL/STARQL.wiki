@@ -14,6 +14,11 @@ Update all your nodes with:
     ````bash
     user@master:~$ sudo reboot
     ````
+1. **Maven**  
+You need to install `maven` to build the project from the repository and `git` to clone it:
+````bash
+user@master:~$ sudo apt-get install maven git
+````
 
 1. **Oracle Java 8**  
 To run the application you need to install Java 8 at every node. You can verify a Java installation with `java -version`. You should get something like this:
