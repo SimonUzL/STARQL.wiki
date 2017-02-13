@@ -124,7 +124,7 @@ master
 # Slaves
 Do the following steps only if you want to use more than one node:
 
-Add the names of the slaves to the `slaves` file with `nano slaves` and remove the master. It should look likes this:
+Add the names of the slaves to the `slaves` file with `nano slaves` and remove the master. It should look like this:
 ````
 ## List with names of the slave nodes
 spark00
@@ -139,7 +139,7 @@ starql@master:~$ scp -r /opt/hadoop-2.7.3 spark01:/opt/
 ...
 ````
 
-Now create the folder `hadoop_tmp` at every slave node and set correct direcotry permissions:
+Now create the folder `datanode` at every slave node and set the correct directory permissions:
 ````
 user@master:~$ ssh spark00
 user@spark00:~$ cd /opt/
@@ -175,6 +175,6 @@ Run the command `jps` to test for everything is working fine. You should get at 
 
 If not, then something went wrong:
 * Check that you have set the correct directory permissions. 
-* In the config files you have to set the name of the `master` correctly. Do not use `master`, when your master has a different name.
+* In the configuration files you have to set the name of the `master` correctly. Do not use `master`, when your master has a different name.
 
-You can now visit `http://localhost:50070` in the Browser at your master node.
+You can now visit `http://localhost:50070` in the Browser at your master node for a overview of your namenodes.
