@@ -33,5 +33,7 @@ user@master:~$ cp target/Historic-0.0.1-SNAPSHOT.jar /opt/spark-2.1.0-bin-hadoop
 
 Now you can run the application with the spark submit script:
 ````bash
-user@master:~$ ./bin/spark-submit --class de.ifis.uzl.Historic.App --master://master:7077 INPUT.jar [] []
+user@master:~$ ./bin/spark-submit --class de.ifis.uzl.Historic.App --master://master:7077 Historic-0.0.1-SNAPSHOT.jar hdfs://master:9000/tmp/ [number of partitons]
 ````
+
+Choose for the [number of partitons] the maximum value of `spark.default.parallelism` and `spark.sql.shuffle.partitions`. 
