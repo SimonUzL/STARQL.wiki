@@ -75,6 +75,7 @@ When you work with a lot of data, then the correct partitioning is very importan
     spark.default.parallelism 10000
     spark.sql.shuffle.partitions 6000
     ````
+
 # Start
 Switch to `/opt/spark-2.1.0-bin-hadoop2.7/`:
 ````bash
