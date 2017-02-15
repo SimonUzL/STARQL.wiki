@@ -22,9 +22,9 @@ user@master:~$ git clone git@github.com:SimonUzL/STARQL.git
 
 Switch to the directory `/STARQL/Spark/` and build the project with maven:
 ````bash
-user@master:~$ cd /STARQL/Historic/
+user@master:~$ cd STARQL/Historic/
 user@master:~$ mvn clean compile assembly:single
-user@master:~$ mv target/INPUT /opt/INPUT/
+user@master:~$ cp target/Historic-0.0.1-SNAPSHOT.jar /opt/spark-2.1.0-bin-hadoop2.7/
 ````
 
 Now you can run the application with the spark submit script:
