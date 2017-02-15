@@ -164,13 +164,23 @@ You can now start the Hadoop File System with:
 starql@master:~$ ./sbin/start-dfs.sh
 ````
 
-Run the command `jps` to test for everything is working fine. You should get at least:
-
-````
+Run the command `jps` to test for everything is working fine. You should get the following, when you use only one node:
+````bash
+starql@master:~$ jps
 8113 Jps
 7818 DataNode
 7677 NameNode
 7997 SecondaryNameNode
+...
+````
+
+When you use more than one node than it should look like this:
+````bash
+starql@master:~$ jps
+8113 Jps
+7677 NameNode
+7997 SecondaryNameNode
+...
 ````
 
 If not, then something went wrong:
