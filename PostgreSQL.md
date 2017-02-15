@@ -19,3 +19,5 @@ Start it with (You need the latest Java 8 version for it):
 ````
 user@master:~$ java -jar target/Starqlpostgres-0.0.1-SNAPSHOT.jar
 ````
+
+Results will be automatically saved as a table in the current database under the name `resultOfStarql` plus the current time stamp in milliseconds.
