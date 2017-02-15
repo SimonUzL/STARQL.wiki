@@ -13,20 +13,21 @@ user@master:~$ java -jar target/Starqlpostgres-0.0.1-SNAPSHOT.jar
 ````
 
 Results will be automatically saved as a table in the current database under the name `resultOfStarql` plus the current time stamp in milliseconds.
+
 # Apache Spark
-Clone the repository after you have set up [[Apache Hadoop|Hadoop Cluster Setup]] and [[Spark|Spark Cluster Setup]] correctly:
+Clone the repository after you have set up and started [[Apache Hadoop|Hadoop Cluster Setup]] and [[Spark|Spark Cluster Setup]] correctly:
 ````bash
 user@master:~$ git clone git@github.com:SimonUzL/STARQL.git
 ````
 
 Switch to the directory `/STARQL/Spark/` and build the project with maven:
 ````bash
-user@master:~$ cd /STARQL/Spark/
+user@master:~$ cd /STARQL/Historic/
 user@master:~$ mvn clean compile assembly:single
 user@master:~$ mv target/INPUT /opt/INPUT/
 ````
 
 Now you can run the application with the spark submit script:
 ````bash
-user@master:~$ ./bin/spark-submit --class de.ifis.uzl.Spark.App --master://master:7077 INPUT.jar [] []
+user@master:~$ ./bin/spark-submit --class de.ifis.uzl.Historic.App --master://master:7077 INPUT.jar [] []
 ````
