@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://github.com/SimonUzL/STARQL/blob/master/Images/cluster.png" alt="Cluster example visualization"/>
+</p>
+
 # PostgreSQL
 Clone the repository and switch, the directory `/STARQL/Starqlpostgres/` and build the projekt. 
 
