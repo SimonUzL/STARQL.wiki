@@ -69,3 +69,38 @@ When you work with a lot of data, then the correct partitioning is very importan
     0 GB to 1 GB    | -                         | 200
     1 GB to 80 GB   | 10000                     | 3000
     80 GB to 200 GB | 10000                     | 6000
+
+Your `spark-defaults.conf` could look like this:
+````bash
+spark.default.parallelism 10000
+spark.sql.shuffle.partitions 6000
+````
+# Start
+Switch to `/opt/spark-2.1.0-bin-hadoop2.7/`:
+````bash
+starql@master:~$ cd /opt/spark-2.1.0-bin-hadoop2.7/
+````
+
+Start the spark cluster with:
+````bash
+starql@master:~$ ./sbin/start-all.sh
+````
+
+With `jps` you should get the following, when you use only one node:
+````bash
+starql@master:~$ jps
+14497 SecondaryNameNode
+15170 Jps
+15011 Master
+15107 Worker
+14316 DataNode
+14175 NameNode
+````
+
+When you use more than one node, then you should get this:
+````bash
+14497 SecondaryNameNode
+15170 Jps
+15011 Master
+14175 NameNode
+````
