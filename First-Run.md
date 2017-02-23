@@ -3,11 +3,11 @@
 </p>
 
 # PostgreSQL
-Clone the repository and switch, the directory `/STARQL/Starqlpostgres/` and build the projekt. 
+Clone the repository and switch, the directory `STARQL/Starqlpostgres/` and build the projekt. 
 
 ````bash
 user@master:~$ git clone git@github.com:SimonUzL/STARQL.git
-user@master:~$ cd /STARQL/Starqlpostgres/
+user@master:~$ cd STARQL/Starqlpostgres/
 user@master:~$ mvn clean compile assembly:single
 ````
 
@@ -24,7 +24,7 @@ Clone the repository after you have set up and started [[Apache Hadoop|Hadoop Cl
 user@master:~$ git clone git@github.com:SimonUzL/STARQL.git
 ````
 
-Switch to the directory `/STARQL/Spark/` and build the project with maven:
+Switch to the directory `STARQL/Spark/` and build the project with maven:
 ````bash
 user@master:~$ cd STARQL/Historic/
 user@master:~$ mvn clean compile assembly:single
