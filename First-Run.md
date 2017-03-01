@@ -28,7 +28,7 @@ user@master:~$ java -jar target/Starqlpostgres-0.0.1-SNAPSHOT.jar
 
 Results will be automatically saved as a table in the current database under the name `resultOfStarql` plus the current time stamp in milliseconds.
 
-# Apache Spark
+# Spark SQL
 Clone the repository after you have set up and started [[Apache Hadoop|Hadoop Cluster Setup]] and [[Spark|Spark Cluster Setup]] correctly:
 ````bash
 user@master:~$ git clone git@github.com:SimonUzL/STARQL.git
@@ -49,3 +49,5 @@ starql@master:~$ ./bin/spark-submit --class de.ifis.uzl.Historic.App --master sp
 ````
 
 Choose for the [number of partitons] as the maximum value of `spark.default.parallelism` and `spark.sql.shuffle.partitions`. 
+
+# Spark Streaming
