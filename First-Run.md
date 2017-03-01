@@ -1,8 +1,8 @@
-At the picture below you can see a example of a computer cluster which consists of several nodes. One master node and several slaves (spark00, spark01, ...). The master node is connected over ssh with the slave nodes. In the instructions are the names used as in the picture. Your nodes may have another names! You can see the names under `/etc/hosts`.
+At this Page are the instructions for compiling and starting the Applications to use PostgreSQL or Apache Spark as an Back-End for STARQL. Before you follow these instructions have a look at the [[Home]] Page. 
 <p align="center">
   <img src="https://github.com/SimonUzL/STARQL/blob/master/Images/cluster.png" alt="Cluster example visualization"/>
 </p>
-At this Page are the instructions for compiling and starting the Applications to use PostgreSQL or Apache Spark as an Back-End for STARQL. Before you follow these instructions have a look at the [[Home]] Page. 
+At the picture below you can see a example of a computer cluster which consists of several nodes. One master node and several slaves (spark00, spark01, ...). The master node is connected over ssh with the slave nodes. In the instructions are the names used as in the picture. Your nodes may have another names! You can see the names under `/etc/hosts`.
 
 # Example Data
 You can use the Example Data under `STARQL/Example` from the repository for a first run. It consists of a PostgreSQL Backup, STARQL Queries, OWL-File and a OBDA-File.
