@@ -75,7 +75,7 @@ You can start it with:
 user@master:~$ java -jar target/Generator-0.0.1-SNAPSHOT.jar [num of profiles] [frequency in ms]
 ````
 
-Switch to '/opt/spark-2.1.0-bin-hadoop2.7/' and start the application:
+Switch to `/opt/spark-2.1.0-bin-hadoop2.7/` and start the application:
 ````bash
 user@master:~$ sudo su starql
 starql@master:~$ cd /opt/spark-2.1.0-bin-hadoop2.7/
