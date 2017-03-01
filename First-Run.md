@@ -51,3 +51,9 @@ starql@master:~$ ./bin/spark-submit --class de.ifis.uzl.Historic.App --master sp
 Choose for the [number of partitons] as the maximum value of `spark.default.parallelism` and `spark.sql.shuffle.partitions`. 
 
 # Spark Streaming
+Clone the repository after you have set up and started [[Apache Hadoop|Hadoop Cluster Setup]] and [[Spark|Spark Cluster Setup]] correctly:
+````bash
+user@master:~$ git clone git@github.com:SimonUzL/STARQL.git
+````
+
+Switch to the directory `STARQL/Streaming/` and build the project with maven:
