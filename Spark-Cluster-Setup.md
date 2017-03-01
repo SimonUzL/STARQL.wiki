@@ -2,6 +2,8 @@
   <img src="https://github.com/SimonUzL/STARQL/blob/master/Images/cluster.png" alt="Cluster example visualization"/>
 </p>
 
+At this Page are the installation instructions for a Spark Cluster. This is necessary to compute STARQL Queries with Apache Spark.
+
 # Download 
 You can download Apache Spark from this [link](http://spark.apache.org/downloads.html). Please choose the version `2.1.0` and `Pre-built for Hadoop 2.7 and later`.
 
