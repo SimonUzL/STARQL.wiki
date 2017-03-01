@@ -1,4 +1,4 @@
-You can compute STARQL Queries with two available back ends:
+You can compute STARQL Queries with three available back ends:
 
 1. **PostgreSQL**  
 You can transform STARQL queries directly into PostgreSQL queries. You need a running instance of a PostgreSQL database, the latest Java 8 version and maven. For this you can use the [[Preinstallations]] guide. Then goto [[First Run]].
