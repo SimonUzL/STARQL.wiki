@@ -1,4 +1,4 @@
-At this Page are the instructions for compiling and starting the Applications to use PostgreSQL or Apache Spark as an Back-End for STARQL. Before you follow these instructions have a look at the [[Home]] Page. 
+At this Page you can find instructions for compiling and starting the Applications to use PostgreSQL, Spark SQL or Spark Streaming as an Back-End for STARQL. Before you follow these instructions have a look at the [[Home]] Page. 
 <p align="center">
   <img src="https://github.com/SimonUzL/STARQL/blob/master/Images/cluster.png" alt="Cluster example visualization"/>
 </p>
