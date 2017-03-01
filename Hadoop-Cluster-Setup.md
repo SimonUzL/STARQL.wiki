@@ -2,6 +2,8 @@
   <img src="https://github.com/SimonUzL/STARQL/blob/master/Images/cluster.png" alt="Cluster example visualization"/>
 </p>
 
+At this Page are the installation instructions for a Hadoop Cluster. This is necessary to have access to a efficient distributed file system.
+
 # Master
 Do the following steps only at the master node and also if you want to use only one node:
 
