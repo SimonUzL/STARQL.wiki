@@ -2,7 +2,7 @@ At this page are some required steps listed. They are needed to compute STARQL Q
 <p align="center">
   <img src="https://github.com/SimonUzL/STARQL/blob/master/Images/cluster.png" alt="Cluster example visualization"/>
 </p>
-At the picture below you can see a example of a computer cluster which consists of several nodes. One master node and several slaves (spark00, spark01, ...). The master node is connected over ssh with the slave nodes. In the instructions are the names used as in the picture. Your nodes may have another names! You can see the names under `/etc/hosts`.
+At the picture below you can see a example of a computer cluster which consists of several nodes. One master node and several slaves (slave00, slave01, ...). The master node is connected over ssh with the slave nodes. In the instructions are the names used as in the picture. Your nodes may have another names! You can see the names under `/etc/hosts`.
 
 1. **Update**  
 Update all your nodes with:
@@ -43,8 +43,8 @@ To run the application you need to install Java 8 at every node. You can verify 
 
         127.0.0.1        localhost
         127.0.1.1        home
-        192.168.1.100    spark00
-        192.168.1.100    spark01
+        192.168.1.100    slave00
+        192.168.1.100    slave01
         ...
 
 1. **User**
@@ -77,8 +77,8 @@ You need a openssh-server running at every node. Even if you only use one node. 
 
     If you want to use more than one node, you need to copy the public key to the list of authorized keys at every slave node. You can do it with the following commands:
     ````bash
-    starql@master:~$ ssh-copy-id -i ~/.ssh/id_rsa.pub spark00
-    starql@master:~$ ssh-copy-id -i ~/.ssh/id_rsa.pub spark01
+    starql@master:~$ ssh-copy-id -i ~/.ssh/id_rsa.pub slave00
+    starql@master:~$ ssh-copy-id -i ~/.ssh/id_rsa.pub slave01
     ...
     ````
 
