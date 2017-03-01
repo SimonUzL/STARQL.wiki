@@ -2,7 +2,7 @@
   <img src="https://github.com/SimonUzL/STARQL/blob/master/Images/cluster.png" alt="Cluster example visualization"/>
 </p>
 
-At this Page are the instructions for compiling and starting the Applications to use PostgreSQL or Apache Spark as an Back-End for STARQL.
+At this Page are the instructions for compiling and starting the Applications to use PostgreSQL or Apache Spark as an Back-End for STARQL. Before you follow these instructions make sure you have visited the [[Home]] Page.
 
 # PostgreSQL
 Clone the repository and switch, the directory `STARQL/Starqlpostgres/` and build the projekt. 
