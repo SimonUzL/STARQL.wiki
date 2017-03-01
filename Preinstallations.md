@@ -1,8 +1,8 @@
-At the picture below you can see a example of a computer cluster which consists of several nodes. One master node and several slaves (spark00, spark01, ...). The master node is connected over ssh with the slave nodes. In the instructions are the names used as in the picture. Your nodes may have another names! You can see the names under `/etc/hosts`.
+At this page are some required steps listed. They are needed to compute STARQL Queries with PostgreSQL or Apache Spark. You can use these installation steps to set up only one node (master) or optional for a whole cluster. You need a running instance of Ubuntu at every node you want to use.
 <p align="center">
   <img src="https://github.com/SimonUzL/STARQL/blob/master/Images/cluster.png" alt="Cluster example visualization"/>
 </p>
-At this page are some required steps listed. They are needed to compute STARQL Queries with PostgreSQL or Apache Spark. You can use these installation steps to set up only one node (master) or optional for a whole cluster. You need a running instance of Ubuntu at every node you want to use.
+At the picture below you can see a example of a computer cluster which consists of several nodes. One master node and several slaves (spark00, spark01, ...). The master node is connected over ssh with the slave nodes. In the instructions are the names used as in the picture. Your nodes may have another names! You can see the names under `/etc/hosts`.
 
 1. **Update**  
 Update all your nodes with:
