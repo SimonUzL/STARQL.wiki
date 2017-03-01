@@ -2,7 +2,7 @@ At this Page are the installation instructions for a Spark Cluster. This is nece
 <p align="center">
   <img src="https://github.com/SimonUzL/STARQL/blob/master/Images/cluster.png" alt="Cluster example visualization"/>
 </p>
-At the picture below you can see a example of a computer cluster which consists of several nodes. One master node and several slaves (spark00, spark01, ...). The master node is connected over ssh with the slave nodes. In the instructions are the names used as in the picture. Your nodes may have another names! You can see the names under `/etc/hosts`.
+At the picture below you can see a example of a computer cluster which consists of several nodes. One master node and several slaves (slave00, slave01, ...). The master node is connected over ssh with the slave nodes. In the instructions are the names used as in the picture. Your nodes may have another names! You can see the names under `/etc/hosts`.
 
 # Download 
 You can download Apache Spark from this [link](http://spark.apache.org/downloads.html). Please choose the version `2.1.0` and `Pre-built for Hadoop 2.7 and later`.
@@ -42,8 +42,8 @@ When you only want to use the master node, then your `slaves` file should look l
     When you want to use more than one node, then it should look like this:
     ````bash
     ## List of the slave nodes
-    spark00
-    spark01
+    slave00
+    slave01
     ....
     ````
 
