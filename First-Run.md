@@ -2,8 +2,13 @@
   <img src="https://github.com/SimonUzL/STARQL/blob/master/Images/cluster.png" alt="Cluster example visualization"/>
 </p>
 
-At this Page are the instructions for compiling and starting the Applications to use PostgreSQL or Apache Spark as an Back-End for STARQL. Before you follow these instructions have a look at the [[Home]] Page. 
-You can use the [[Example Data]] for a first run.
+At this Page are the instructions for compiling and starting the Applications to use PostgreSQL or Apache Spark as an Back-End for STARQL. Before you follow these instructions have a look at the [[Home]] Page. You can use the Example Data under `STARQL/Example` from the repository for a first run. It consists of a PostgreSQL Backup, STARQL Queries, OWL-File and a OBDA-File.
+
+Make sure you have no Database with the name `sport`. Then you can restore  the PostgreSQL Backup `Data.sql` with the command:
+````bash
+user@master:~$ sudo -u postgres psql < Data.sql
+````
+
 
 # PostgreSQL
 Clone the repository and switch, the directory `STARQL/Starqlpostgres/` and build the projekt. 
