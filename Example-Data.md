@@ -1,0 +1,1 @@
+You can use the Example Data under `STARQL/Example` from the repository for a first run.
