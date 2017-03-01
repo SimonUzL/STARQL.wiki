@@ -2,7 +2,7 @@ At this Page are the installation instructions for a Hadoop Cluster. This is nec
 <p align="center">
   <img src="https://github.com/SimonUzL/STARQL/blob/master/Images/cluster.png" alt="Cluster example visualization"/>
 </p>
-At the picture below you can see a example of a computer cluster which consists of several nodes. One master node and several slaves (spark00, spark01, ...). The master node is connected over ssh with the slave nodes. In the instructions are the names used as in the picture. Your nodes may have another names! You can see the names under `/etc/hosts`.
+At the picture below you can see a example of a computer cluster which consists of several nodes. One master node and several slaves (slave00, slave01, ...). The master node is connected over ssh with the slave nodes. In the instructions are the names used as in the picture. Your nodes may have another names! You can see the names under `/etc/hosts`.
 
 # Master
 Do the following steps only at the master node and also if you want to use only one node:
@@ -129,24 +129,24 @@ Do the following steps only if you want to use more than one node:
 Add the names of the slaves to the `slaves` file with `nano slaves` and remove the master. It should look like this:
 ````bash
 ## List with names of the slave nodes
-spark00
-spark01
+slave00
+slave01
 ...
 ````
 
 Use `scp` to copy the `/opt/hadoop-2.7.3/` directory to the slave nodes, when you want to use more then one node. Repeat this command for all the slaves:
 ````bash
-starql@master:~$ scp -r /opt/hadoop-2.7.3 spark00:/opt/
-starql@master:~$ scp -r /opt/hadoop-2.7.3 spark01:/opt/
+starql@master:~$ scp -r /opt/hadoop-2.7.3 slave00:/opt/
+starql@master:~$ scp -r /opt/hadoop-2.7.3 slave01:/opt/
 ...
 ````
 
 Now create the folder `datanode` at every slave node and set the correct directory permissions:
 ````bash
-user@master:~$ ssh spark00
-user@spark00:~$ cd /opt/
-user@spark00:~$ mkdir -p /opt/hadoop_tmp/hdfs/datanode
-user@spark00:~$ sudo chown starql:cluster -R hadoop_tmp/
+user@master:~$ ssh slave00
+user@slave00:~$ cd /opt/
+user@slave00:~$ mkdir -p /opt/hadoop_tmp/hdfs/datanode
+user@slave00:~$ sudo chown starql:cluster -R hadoop_tmp/
 ````
 
 # Start
