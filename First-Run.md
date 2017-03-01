@@ -82,4 +82,4 @@ starql@master:~$ cd /opt/spark-2.1.0-bin-hadoop2.7/
 starql@master:~$ ./bin/spark-submit --class de.uzl.ifis.Streaming.App --master spark://master:7077 Streaming-0.0.1-SNAPSHOT.jar [place for static data from postgres] [num of partitions] spark://master:7077
 ````
 
-Choose for the [number of partitons] the maximum value of `spark.default.parallelism` and `spark.sql.shuffle.partitions`. For [place for static data from postgres] you can specify any folder, when you use only one node. When you use more than one then use hdfs and your path should be something like: `hdfs://master:9000/<any path>`
+Choose for the `[number of partitons]` the maximum value of `spark.default.parallelism` and `spark.sql.shuffle.partitions`. For `[place for static data from postgres]` you can specify any folder, when you use only one node. When you use more than one then use hdfs and your path should be something like: `hdfs://master:9000/<any path>`
