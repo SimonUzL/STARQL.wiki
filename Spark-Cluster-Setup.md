@@ -79,7 +79,7 @@ When you work with a lot of data, then the correct partitioning is very importan
     ````
 If you want to use more than one node then you need to copy spark to all the slave nodes:
 ````bash
-user@master:~$ scp -r /opt/spark-2.1.0-bin-hadoop2.7/ slave00:/home/starql/
+starql@master:~$ scp -r /opt/spark-2.1.0-bin-hadoop2.7/ slave00:/home/starql/
 user@master:~$ ssh slave00
 user@slave00:~$ sudo mv /home/starql/spark-2.1.0-bin-hadoop2.7/ /opt/
 ...
