@@ -1,4 +1,8 @@
-When something is not working correct you should check these things:
+At this page you can check your setup.
+<p align="center">
+  <img src="https://github.com/SimonUzL/STARQL/blob/master/Images/cluster.png" alt="Cluster example visualization"/>
+</p>
+At the picture above you can see a example of a computer cluster which consists of several nodes. One master node and several slaves (slave00, slave01, ...). The master node is connected over ssh with the slave nodes. In the instructions are the names used as in the picture. Your nodes may have another names! You can see the names under `/etc/hosts`.
 
 1. **Correct permissions**  
 All these folders with its contents should be owned by the user starql in the group cluster:
