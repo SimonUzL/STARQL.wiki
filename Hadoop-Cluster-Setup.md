@@ -1,4 +1,4 @@
-At this Page are the installation instructions for a Hadoop Cluster. This is necessary to have access to a efficient distributed file system.
+At this Page are the installation instructions for a Hadoop Cluster. This is necessary to have access to a efficient distributed file system. You need it, when you want to use the spark sql or spark streaming back end.
 <p align="center">
   <img src="https://github.com/SimonUzL/STARQL/blob/master/Images/cluster.png" alt="Cluster example visualization"/>
 </p>
