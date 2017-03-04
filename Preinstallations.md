@@ -116,11 +116,17 @@ You need a running instance of PostgeSQL at the master node. The Spark back end 
     listen_addresses = '*'`
     ````
     
-    Restart PostgreSQL with:  
+    Restart PostgreSQL:  
     ````bash
     user@master:~$ sudo service postgresql restart
     ````
 
+    Change your password:
+    ````bash
+    user@master:~$ sudo -u postgres psql
+    postgres=# ALTER USER Postgres WITH PASSWORD '<newpassword>';
+    postgres=# \q
+    ````
 1. **Reboot**  
 Reboot all your nodes:
     ````bash
