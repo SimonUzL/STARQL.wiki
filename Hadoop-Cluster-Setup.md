@@ -147,7 +147,7 @@ Now create the folder `datanode` at every slave node and set the correct directo
 user@master:~$ ssh slave00
 user@slave00:~$ sudo mv /home/starql/hadoop-2.7.3 /opt/
 user@slave00:~$ cd /opt/
-user@slave00:~$ mkdir -p /opt/hadoop_tmp/hdfs/datanode
+user@slave00:~$ sudo mkdir -p /opt/hadoop_tmp/hdfs/datanode
 user@slave00:~$ sudo chown starql:cluster -R hadoop_tmp/
 user@slave00:~$ sudo chown starql:cluster -R hadoop-2.7.3/
 ...
