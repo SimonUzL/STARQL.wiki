@@ -111,7 +111,7 @@ You need a running instance of PostgeSQL at the master node. The Spark back end 
     local   all             all                                     md5
     ````
 
-    And add these lines:
+    Make sure you have these lines in the file `pg_hba.conf`:
     ````
     host    all             all             127.0.0.1/32            md5
     host    all             all             192.168.0.0/16          md5
