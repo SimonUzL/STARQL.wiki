@@ -179,7 +179,7 @@ starql@master:~$ jps
 ...
 ````
 
-When you use more than one node than it should look like this:
+When you use more than one node then it should look like this:
 ````bash
 starql@master:~$ jps
 8113 Jps
