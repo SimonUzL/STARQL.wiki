@@ -105,5 +105,5 @@ Reboot all your nodes:
     ````
 
 
-# And Now?
+**And Now?**  
 Goto [[Home]] and continue with the next steps.
