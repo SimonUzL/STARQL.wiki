@@ -2,7 +2,7 @@ At this Page are the installation instructions for a Hadoop Cluster. This is nec
 <p align="center">
   <img src="https://github.com/SimonUzL/STARQL/blob/master/Images/cluster.png" alt="Cluster example visualization"/>
 </p>
-At the picture below you can see a example of a computer cluster which consists of several nodes. One master node and several slaves (slave00, slave01, ...). The master node is connected over ssh with the slave nodes. In the instructions are the names used as in the picture. Your nodes may have another names! You can see the names under `/etc/hosts`.
+At the picture above you can see a example of a computer cluster which consists of several nodes. One master node and several slaves (slave00, slave01, ...). The master node is connected over ssh with the slave nodes. In the instructions are the names used as in the picture. Your nodes may have another names! You can see the names under `/etc/hosts`.
 
 # Master
 Do the following steps only at the master node and also if you want to use only one node:
@@ -31,6 +31,7 @@ Change the directory permissions:
 user@master:~$ sudo chown starql:cluster -R /opt/hadoop-2.7.3/
 user@master:~$ sudo chown starql:cluster -R /opt/hadoop_tmp/
 ````
+
 Login as the new user:
 ````bash
 user@master:~$ sudo su starql
@@ -61,7 +62,7 @@ Then modify the file `hdfs-site.xml`. You can set dfs.replication to more than 1
 <configuration>
    <property>
       <name>dfs.replication</name>
-      <value>3</value>
+      <value>1</value>
    </property>
    <property>
       <name>dfs.namenode.name.dir</name>
@@ -147,6 +148,8 @@ user@master:~$ ssh slave00
 user@slave00:~$ cd /opt/
 user@slave00:~$ mkdir -p /opt/hadoop_tmp/hdfs/datanode
 user@slave00:~$ sudo chown starql:cluster -R hadoop_tmp/
+user@slave00:~$ sudo chown starql:cluster -R hadoop-2.7.3/
+...
 ````
 
 # Start
@@ -187,6 +190,6 @@ starql@master:~$ jps
 
 If not, then something went wrong:
 * Check that you have set the correct directory permissions. 
-* In the configuration files you have to set the name of the `master` correctly. Do not use `master`, when your master has a different name.
+* In the configuration files you have to set the name of the `master` and `slaves` correctly. Do not use `master`, when your master has a different name.
 
-You can now visit `http://localhost:50070` in the Browser at your master node for a overview of your namenodes.
+You can now visit `http://localhost:50070` in the Browser at your master node for a overview of your namenodes, when everything is running fine.
