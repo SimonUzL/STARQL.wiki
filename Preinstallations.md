@@ -107,7 +107,15 @@ You need a running instance of PostgeSQL at the master node. The Spark back end 
     local   all             all                                     md5
     ````
 
-    Modify `/etc/postgresql/9.5/main/postgresql.conf` and change the line `#listen_addresses = 'localhost'` to `listen_addresses = '*'`. Restart PostgreSQL with:  
+    Modify `/etc/postgresql/9.5/main/postgresql.conf` and change the line
+    ````
+    #listen_addresses = 'localhost'`
+    to
+    ````
+    listen_addresses = '*'`
+    ````
+    
+    Restart PostgreSQL with:  
     ````bash
     user@master:~$ sudo service postgresql restart
     ````
