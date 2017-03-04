@@ -85,4 +85,4 @@ starql@master:~$ ./bin/spark-submit --class de.uzl.ifis.Streaming.App --master s
 
 Choose the `[number of partitons]` as the maximum value of `spark.default.parallelism` and `spark.sql.shuffle.partitions`. For `[place for static data from postgres]` you can specify any folder, when you use only one node. When you use more than one, then use the hadoop file system and your path should be something like: `hdfs://master:9000/<any path>`.
 
-When the application is running it will ask you for a ip address and a port. Use `master` (If it is the name of your master node) for the ip and port 9999.
+When the application is running it will ask you for a ip address and a port. Use `master` (When master is the name of your master node) for the ip and port 9999.
