@@ -9,6 +9,8 @@ You can use the example data under `STARQL/Example` from the repository for a fi
 
 Make sure you have no Database with the name `sport`. Then you can restore  the PostgreSQL Backup `Data.sql` with the command:
 ````bash
+user@master:~$ git clone git@github.com:SimonUzL/STARQL.git
+user@master:~$ cd Example/
 user@master:~$ sudo -u postgres psql < Data.sql
 ````
 
