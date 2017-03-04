@@ -5,7 +5,7 @@ At this page you can check your setup.
 At the picture above you can see a example of a computer cluster which consists of several nodes. One master node and several slaves (slave00, slave01, ...). The master node is connected over ssh with the slave nodes. In the instructions are the names used as in the picture. Your nodes may have another names! You can see the names under `/etc/hosts`.
 
 1. **Correct permissions**  
-All these folders with its contents should be owned by the user starql in the group cluster:
+All these folders with its contents should be owned by the user starql in the group cluster at every node:
 
     ````bash
     user@master:/opt$ ls -lha
@@ -37,3 +37,15 @@ You should be able at every node to connect to PostgreSQL which is running at th
     ````bash
     sudo -u postgres psql -h master -p 5432 -U postgres
     ````
+4. **Apache Spark**  
+You can set the logging level back to INFO in the `log4j.properties`. For this change the line
+
+    ````bash
+    log4j.rootCategory=ERROR, console
+    ````
+    to
+    ````bash
+    log4j.rootCategory=INFO, console
+    ````
+
+    It can help a lot, when something is not running as it should. You can also visit the Spark UI in your Browser under http://spark:7077.
