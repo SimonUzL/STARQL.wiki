@@ -51,3 +51,12 @@ You can set the logging level back to INFO in the `log4j.properties`. For this c
     It can help a lot, when something is not running as it should. 
 
     You can visit the Spark UI in your Browser under [http://master:7077](http://master:7077). There are also helpful informations. You should have at least one worker there in the list.
+
+    When you get a out of memory exception while running spark, then you have set up Spark not correctly. You can try to increase the partitions for shuffle and partitioning under the `spark-defaults.conf` file:
+
+    ````bash
+    spark.default.parallelism      [number]
+    spark.sql.shuffle.partitions   [number]
+    ````
+
+    I recommend to use the values as described under [[Spark Cluster Setup]]. When you then get a out of memory exception then try to increase the values.
