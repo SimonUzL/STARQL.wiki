@@ -122,7 +122,7 @@ You need a running instance of PostgeSQL at the master node. The Spark back end 
     ````
 
     Change your password:
-    ````sql
+    ````
     user@master:~$ sudo -u postgres psql
     postgres=# ALTER USER Postgres WITH PASSWORD '<newpassword>';
     postgres=# \q
