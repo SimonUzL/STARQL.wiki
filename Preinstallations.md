@@ -37,7 +37,7 @@ To run the application you need to install Java 8 at every node. You can verify 
 
 1. **Hosts File**  
     In the `hosts` file at any node under `/etc/hosts` you should have at least: 
-    ````
+    ````bash
     127.0.0.1        localhost
 
     # any name your node actually has
@@ -109,6 +109,12 @@ You need a running instance of PostgeSQL at the master node. The Spark back end 
     to
     ````
     local   all             all                                     md5
+    ````
+
+    And add these lines:
+    ````
+    host    all             all             127.0.0.1/32            md5
+    host    all             all             192.168.0.0/16          md5
     ````
 
     Modify `/etc/postgresql/9.5/main/postgresql.conf` and change the line
