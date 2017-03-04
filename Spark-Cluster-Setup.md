@@ -77,6 +77,13 @@ When you work with a lot of data, then the correct partitioning is very importan
     spark.default.parallelism 10000
     spark.sql.shuffle.partitions 6000
     ````
+If you want to use more than one node then you need to copy spark to all the slave nodes:
+````bash
+user@master:~$ scp -r /opt/spark-2.1.0-bin-hadoop2.7/ slave00:/home/starql/
+user@master:~$ ssh slave00
+user@slave00:~$ sudo mv /home/starql/spark-2.1.0-bin-hadoop2.7/ /opt/
+...
+````
 
 # Start
 Switch to `/opt/spark-2.1.0-bin-hadoop2.7/`:
