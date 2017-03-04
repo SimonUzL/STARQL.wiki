@@ -193,3 +193,6 @@ If not, then something went wrong:
 * In the configuration files you have to set the name of the `master` and `slaves` correctly. Do not use `master`, when your master has a different name.
 
 You can now visit `http://localhost:50070` in the Browser at your master node for a overview of your namenodes, when everything is running fine.
+
+**And Now?**  
+Goto [[Home]] and continue with the next steps.
