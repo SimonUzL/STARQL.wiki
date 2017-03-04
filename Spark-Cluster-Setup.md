@@ -113,4 +113,4 @@ When you use more than one node, then you should get this:
 ````
 
 **And Now?**  
-Goto [[Home]] and continue with the next steps.
+Goto [[Hadoop Cluster Setup]] and continue with the next steps.
