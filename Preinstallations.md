@@ -36,17 +36,16 @@ To run the application you need to install Java 8 at every node. You can verify 
     ````
 
 1. **Hosts File**  
-    In the `hosts` file at the master node under `/etc/hosts` you should have at least the line:
+    In the `hosts` file at any node under `/etc/hosts` you should have at least: 
+    ````
+    127.0.0.1        localhost
+    127.0.1.1        [any name your node actually has]
 
-        127.0.0.1    localhost
-
-    Please add your slave nodes to the list if you want to use more then one node. It should look like this:
-
-        127.0.0.1        localhost
-        127.0.1.1        home
-        192.168.1.100    slave00
-        192.168.1.100    slave01
-        ...
+    192.168.1.100    master
+    192.168.1.101    slave01
+    192.168.1.102    slave02
+    ...
+    ````
 
 1. **User**
 To avoid security issues you should add a new user and a new group at every node you want to use:
