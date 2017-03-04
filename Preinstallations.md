@@ -138,7 +138,8 @@ You need a running instance of PostgeSQL at the master node. The Spark back end 
     postgres=# \q
     ````
 1. **Reboot**  
-Reboot all your nodes:
+Reboot all your nodes:  
+
     ````bash
     user@master:~$ sudo reboot
     ````
