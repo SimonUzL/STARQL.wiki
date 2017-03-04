@@ -17,13 +17,19 @@ At the master node you should be able to connect to the master node:
     starql@master:~$ ssh master
     ````
 
-Now you should be connect the the master node
+    Now you should be connect the the master node
 
-At the master node you should be able to connect to every slave node:
-
+    At the master node you should be able to connect to every slave node:
     ````bash
     user@master:~$ sudo su starql
     starql@master:~$ ssh slave00
     starql@master:~$ ssh slave01
-    ....
+    ...
+    ````
+
+3. **PostgreSQL**  
+You should be able at every node to connect to PostgreSQL which is running at the master node. Try this at every node:
+
+    ````bash
+    sudo -u postgres psql -h master -p 5432 -U postgres
     ````
