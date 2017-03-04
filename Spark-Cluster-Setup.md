@@ -1,8 +1,8 @@
-At this Page are the installation instructions for a Spark Cluster. This is necessary to compute STARQL Queries with Apache Spark.
+At this page are the installation instructions for a Spark Cluster. This is necessary to compute STARQL Queries with Apache Spark.
 <p align="center">
   <img src="https://github.com/SimonUzL/STARQL/blob/master/Images/cluster.png" alt="Cluster example visualization"/>
 </p>
-At the picture below you can see a example of a computer cluster which consists of several nodes. One master node and several slaves (slave00, slave01, ...). The master node is connected over ssh with the slave nodes. In the instructions are the names used as in the picture. Your nodes may have another names! You can see the names under `/etc/hosts`.
+At the picture above you can see a example of a computer cluster which consists of several nodes. One master node and several slaves (slave00, slave01, ...). The master node is connected over ssh with the slave nodes. In the instructions are the names used as in the picture. Your nodes may have another names! You can see the names under `/etc/hosts`.
 
 # Download 
 You can download Apache Spark from this [link](http://spark.apache.org/downloads.html). Please choose the version `2.1.0` and `Pre-built for Hadoop 2.7 and later`.
@@ -48,7 +48,7 @@ When you only want to use the master node, then your `slaves` file should look l
     ````
 
 1. **spark-env.sh**
-When you just use one node and want to test starql, then the is no need to modify this file. But when you use more then on node, then you should. Assume the master node has 10 GB of Ram and the slaves have each 4 Cores with 8 GB of Ram. Then we recommend these settings:
+When you just use one node and want to test STARQL, then there is no need to modify this file. But when you use more then one node, then you should. Assume the master node has 10 GB of Ram and the slaves have each 4 Cores with 8 GB of Ram. Then we recommend these settings:
     ````bash
     export SPARK_EXECUTOR_CORES=3
     export SPARK_EXECUTOR_MEMORY=6G
