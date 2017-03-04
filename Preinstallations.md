@@ -83,7 +83,7 @@ You need a openssh-server running at every node. Even if you only use one node. 
     ...
     ````
 
-1. **Disable IPv6**
+1. **Disable IPv6**  
 We need to disable IPv6 at every node, because hadoop does not support it. To do it you need to add the following lines to `/etc/sysctl.conf`.
     ````bash
     # disable ipv6
