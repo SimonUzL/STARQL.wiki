@@ -104,3 +104,6 @@ When you use more than one node, then you should get this:
 15011 Master
 ...
 ````
+
+**And Now?**  
+Goto [[Home]] and continue with the next steps.
