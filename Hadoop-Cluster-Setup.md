@@ -137,14 +137,15 @@ slave01
 
 Use `scp` to copy the `/opt/hadoop-2.7.3/` directory to the slave nodes, when you want to use more then one node. Repeat this command for all the slaves:
 ````bash
-starql@master:~$ scp -r /opt/hadoop-2.7.3 slave00:/opt/
-starql@master:~$ scp -r /opt/hadoop-2.7.3 slave01:/opt/
+starql@master:~$ scp -r /opt/hadoop-2.7.3 slave00:/home/starql/
+starql@master:~$ scp -r /opt/hadoop-2.7.3 slave01:/home/starql/
 ...
 ````
 
 Now create the folder `datanode` at every slave node and set the correct directory permissions:
 ````bash
 user@master:~$ ssh slave00
+user@slave00:~$ sudo mv /home/starql/hadoop-2.7.3 /opt/
 user@slave00:~$ cd /opt/
 user@slave00:~$ mkdir -p /opt/hadoop_tmp/hdfs/datanode
 user@slave00:~$ sudo chown starql:cluster -R hadoop_tmp/
