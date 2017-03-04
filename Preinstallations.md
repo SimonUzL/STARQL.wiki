@@ -103,3 +103,7 @@ Reboot all your nodes:
     ````bash
     user@master:~$ sudo reboot
     ````
+
+
+# And Now?
+Goto [[Home]] and continue with the next steps.
