@@ -98,7 +98,16 @@ You need a running instance of PostgeSQL at the master node. The Spark back end 
     user@master:~$ sudo apt-get install postgresql
     ````
 
-    Modify `pg_hba.conf` and change the line `#listen_addresses = 'localhost'` to `listen_addresses = '*'`. Restart PostgreSQL with:  
+    Modify `/etc/postgresql/9.5/main/pg_hba.conf` and change the line 
+    ````
+    local   all             all                                     peer
+    ````
+    to
+    ````
+    local   all             all                                     md5
+    ````
+
+    Modify `/etc/postgresql/9.5/main/postgresql.conf` and change the line `#listen_addresses = 'localhost'` to `listen_addresses = '*'`. Restart PostgreSQL with:  
     ````bash
     user@master:~$ sudo service postgresql restart
     ````
