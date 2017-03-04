@@ -196,4 +196,4 @@ If not, then something went wrong:
 You can now visit `http://localhost:50070` in the Browser at your master node for a overview of your namenodes, when everything is running fine.
 
 **And Now?**  
-Goto [[Home]] and continue with the next steps.
+Goto [[Spark Cluster Setup]] and continue with the next steps.
