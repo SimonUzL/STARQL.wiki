@@ -39,6 +39,7 @@ To run the application you need to install Java 8 at every node. You can verify 
     In the `hosts` file at any node under `/etc/hosts` you should have at least: 
     ````
     127.0.0.1        localhost
+
     # any name your node actually has
     127.0.1.1        name
     
