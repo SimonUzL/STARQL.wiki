@@ -48,4 +48,4 @@ You can set the logging level back to INFO in the `log4j.properties`. For this c
     log4j.rootCategory=INFO, console
     ````
 
-    It can help a lot, when something is not running as it should. You can also visit the Spark UI in your Browser under http://spark:7077.
+    It can help a lot, when something is not running as it should. You can also visit the Spark UI in your Browser under [http://master:7077](http://master:7077).
