@@ -1,11 +1,11 @@
-At this Page you can find instructions for compiling and starting the Applications to use PostgreSQL, Spark SQL or Spark Streaming as an Back-End for STARQL. Before you follow these instructions have a look at the [[Home]] Page. 
+At this page you can find instructions for compiling and starting the applications to use PostgreSQL, Spark SQL or Spark Streaming as a back end for STARQL. Before you follow these instructions have a look at the [[Home]] page. 
 <p align="center">
   <img src="https://github.com/SimonUzL/STARQL/blob/master/Images/cluster.png" alt="Cluster example visualization"/>
 </p>
-At the picture below you can see a example of a computer cluster which consists of several nodes. One master node and several slaves (spark00, spark01, ...). The master node is connected over ssh with the slave nodes. In the instructions are the names used as in the picture. Your nodes may have another names! You can see the names under `/etc/hosts`.
+At the picture above you can see a example of a computer cluster consisting of several nodes. One master node and several slaves (slave00, slave01, ...). The master node is connected over ssh with the slave nodes. In the instructions are the names used as in the picture. Your nodes may have another names! You can see the names under `/etc/hosts`.
 
 # Example Data
-You can use the Example Data under `STARQL/Example` from the repository for a first run. It consists of a PostgreSQL Backup, STARQL Queries, OWL-File and a OBDA-File.
+You can use the example data under `STARQL/Example` from the repository for a first run. It consists of a PostgreSQL Backup, STARQL Queries, OWL-File and a OBDA-File.
 
 Make sure you have no Database with the name `sport`. Then you can restore  the PostgreSQL Backup `Data.sql` with the command:
 ````bash
@@ -13,8 +13,7 @@ user@master:~$ sudo -u postgres psql < Data.sql
 ````
 
 # PostgreSQL
-Clone the repository and switch, the directory `STARQL/Starqlpostgres/` and build the projekt. 
-
+Clone the repository and switch to the directory `STARQL/Starqlpostgres/` and build the projekt with maven. 
 ````bash
 user@master:~$ git clone git@github.com:SimonUzL/STARQL.git
 user@master:~$ cd STARQL/Starqlpostgres/
@@ -48,7 +47,7 @@ starql@master:~$ cd /opt/spark-2.1.0-bin-hadoop2.7/
 starql@master:~$ ./bin/spark-submit --class de.uzl.ifis.Historic.App --master spark://master:7077 Historic-0.0.1-SNAPSHOT.jar hdfs://master:9000/tmp/ [number of partitons]
 ````
 
-Choose for the [number of partitons] as the maximum value of `spark.default.parallelism` and `spark.sql.shuffle.partitions`. 
+Choose the [number of partitons] as the maximum value of `spark.default.parallelism` and `spark.sql.shuffle.partitions`. 
 
 # Spark Streaming
 Clone the repository after you have set up and started [[Apache Hadoop|Hadoop Cluster Setup]] and [[Spark|Spark Cluster Setup]] correctly:
@@ -82,4 +81,4 @@ starql@master:~$ cd /opt/spark-2.1.0-bin-hadoop2.7/
 starql@master:~$ ./bin/spark-submit --class de.uzl.ifis.Streaming.App --master spark://master:7077 Streaming-0.0.1-SNAPSHOT.jar [place for static data from postgres] [num of partitions] spark://master:7077
 ````
 
-Choose for the `[number of partitons]` the maximum value of `spark.default.parallelism` and `spark.sql.shuffle.partitions`. For `[place for static data from postgres]` you can specify any folder, when you use only one node. When you use more than one then use hdfs and your path should be something like: `hdfs://master:9000/<any path>`
+Choose the `[number of partitons]` as the maximum value of `spark.default.parallelism` and `spark.sql.shuffle.partitions`. For `[place for static data from postgres]` you can specify any folder, when you use only one node. When you use more than one, then use the hadoop file system and your path should be something like: `hdfs://master:9000/<any path>`.
