@@ -1,8 +1,8 @@
-At this page are some required steps listed. They are needed to compute STARQL Queries with PostgreSQL or Apache Spark. You can use these installation steps to set up only one node (master) or optional for a whole cluster. You need a running instance of Ubuntu at every node you want to use.
+At this page are some required steps listed. They are needed to compute STARQL queries with PostgreSQL or Apache Spark. You can use these installation steps to set up only one node (master) or optional for a whole cluster. You need a running instance of Ubuntu at every node you want to use.
 <p align="center">
   <img src="https://github.com/SimonUzL/STARQL/blob/master/Images/cluster.png" alt="Cluster example visualization"/>
 </p>
-At the picture below you can see a example of a computer cluster which consists of several nodes. One master node and several slaves (slave00, slave01, ...). The master node is connected over ssh with the slave nodes. In the instructions are the names used as in the picture. Your nodes may have another names! You can see the names under `/etc/hosts`.
+At the picture above you can see a example of a computer cluster which consists of several nodes. One master node and several slaves (slave00, slave01, ...). The master node is connected over ssh with the slave nodes. In the instructions are the names used as in the picture. Your nodes may have another names! You can see the names under `/etc/hosts`.
 
 1. **Update**  
 Update all your nodes with:
@@ -14,6 +14,7 @@ Update all your nodes with:
     ````bash
     user@master:~$ sudo reboot
     ````
+
 1. **Maven**  
 You need to install `maven` to build the project from the repository and `git` to clone it:
     ````bash
@@ -92,7 +93,7 @@ We need to disable IPv6 at every node, because hadoop does not support it. To do
     ````
 
 1. **PostgreSQL installation**  
-To transform STARQL-Queries to SQL-Queries you need a running instance of PostgeSQL at the master node. The Spark Back-End also uses a PostgreSQL database as a data input. If you do not have installed PostgreSQL yet, then you can do it with the following command:
+You need a running instance of PostgeSQL at the master node. The Spark back end also uses a PostgreSQL database as a data input. If you do not have installed PostgreSQL yet, then you can do it with the following command:
     ````bash
     user@master:~$ sudo apt-get install postgresql
     ````
