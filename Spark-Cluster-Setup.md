@@ -5,20 +5,20 @@ At this page are the installation instructions for a Spark Cluster. This is nece
 At the picture above you can see a example of a computer cluster which consists of several nodes. One master node and several slaves (slave00, slave01, ...). The master node is connected over ssh with the slave nodes. In the instructions are the names used as in the picture. Your nodes may have another names! You can see the names under `/etc/hosts`.
 
 # Download 
-You can download Apache Spark from this [link](http://spark.apache.org/downloads.html). Please choose the version `2.1.0` and `Pre-built for Hadoop 2.7 and later`.
+You can download Apache Spark from this [link](http://spark.apache.org/downloads.html). Please choose the version `2.1.1` and `Pre-built for Hadoop 2.7 and later`.
 
 Extract it and copy it to `/opt/`:
 ````bash
-user@master:~$ tar -xzf spark-2.1.0-bin-hadoop2.7.tgz
-user@master:~$ sudo mv spark-2.1.0-bin-hadoop2.7 /opt/
+user@master:~$ tar -xzf spark-2.1.1-bin-hadoop2.7.tgz
+user@master:~$ sudo mv spark-2.1.1-bin-hadoop2.7 /opt/
 ````
 
 # Configuration
-Set the correct directory permissions and switch to `/opt/spark-2.1.0-bin-hadoop2.7/conf/` with:
+Set the correct directory permissions and switch to `/opt/spark-2.1.1-bin-hadoop2.7/conf/` with:
 ````bash
-user@master:~$ sudo chown starql:cluster -R /opt/spark-2.1.0-bin-hadoop2.7/
+user@master:~$ sudo chown starql:cluster -R /opt/spark-2.1.1-bin-hadoop2.7/
 user@master:~$ sudo su starql
-starql@master:~$ cd /opt/spark-2.1.0-bin-hadoop2.7/conf/
+starql@master:~$ cd /opt/spark-2.1.1-bin-hadoop2.7/conf/
 ````
 
 Rename some files:
@@ -79,16 +79,16 @@ When you work with a lot of data, then the correct partitioning is very importan
     ````
 If you want to use more than one node then you need to copy spark to all the slave nodes:
 ````bash
-starql@master:~$ scp -r /opt/spark-2.1.0-bin-hadoop2.7/ slave00:/home/starql/
+starql@master:~$ scp -r /opt/spark-2.1.1-bin-hadoop2.7/ slave00:/home/starql/
 user@master:~$ ssh slave00
-user@slave00:~$ sudo mv /home/starql/spark-2.1.0-bin-hadoop2.7/ /opt/
+user@slave00:~$ sudo mv /home/starql/spark-2.1.1-bin-hadoop2.7/ /opt/
 ...
 ````
 
 # Start
-Switch to `/opt/spark-2.1.0-bin-hadoop2.7/`:
+Switch to `/opt/spark-2.1.1-bin-hadoop2.7/`:
 ````bash
-starql@master:~$ cd /opt/spark-2.1.0-bin-hadoop2.7/
+starql@master:~$ cd /opt/spark-2.1.1-bin-hadoop2.7/
 ````
 
 Start the spark cluster with:
