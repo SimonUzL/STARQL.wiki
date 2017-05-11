@@ -40,12 +40,12 @@ Switch to the directory `STARQL/Spark/` and build the project with maven:
 user@master:~$ cd STARQL/Historic/
 user@master:~$ mvn clean compile assembly:single
 user@master:~$ sudo su starql
-starql@master:~$ cp target/Historic-0.0.1-SNAPSHOT.jar /opt/spark-2.1.0-bin-hadoop2.7/
+starql@master:~$ cp target/Historic-0.0.1-SNAPSHOT.jar /opt/spark-2.1.1-bin-hadoop2.7/
 ````
 
 Now you can run the application with the spark submit script:
 ````bash
-starql@master:~$ cd /opt/spark-2.1.0-bin-hadoop2.7/
+starql@master:~$ cd /opt/spark-2.1.1-bin-hadoop2.7/
 starql@master:~$ ./bin/spark-submit --class de.uzl.ifis.Historic.App --master spark://master:7077 Historic-0.0.1-SNAPSHOT.jar hdfs://master:9000/tmp/ [number of partitons]
 ````
 
@@ -62,7 +62,7 @@ Switch to the directory `STARQL/Streaming/` and build the project with maven:
 user@master:~$ cd STARQL/Streaming/
 user@master:~$ mvn clean compile assembly:single
 user@master:~$ sudo su starql
-starql@master:~$ cp target/Streaming-0.0.1-SNAPSHOT.jar /opt/spark-2.1.0-bin-hadoop2.7/
+starql@master:~$ cp target/Streaming-0.0.1-SNAPSHOT.jar /opt/spark-2.1.1-bin-hadoop2.7/
 ````
 
 You need a generator to generate stream data. It generates random data and writes it to port 9999. The data is compatible with the example data under 'STARQL/Example/':
@@ -76,10 +76,10 @@ You can start it with:
 user@master:~$ java -jar target/Generator-0.0.1-SNAPSHOT.jar [num of profiles] [frequency in ms]
 ````
 
-Switch to `/opt/spark-2.1.0-bin-hadoop2.7/` and start the application:
+Switch to `/opt/spark-2.1.1-bin-hadoop2.7/` and start the application:
 ````bash
 user@master:~$ sudo su starql
-starql@master:~$ cd /opt/spark-2.1.0-bin-hadoop2.7/
+starql@master:~$ cd /opt/spark-2.1.1-bin-hadoop2.7/
 starql@master:~$ ./bin/spark-submit --class de.uzl.ifis.Streaming.App --master spark://master:7077 Streaming-0.0.1-SNAPSHOT.jar [place for static data from postgres] [num of partitions] spark://master:7077
 ````
 
